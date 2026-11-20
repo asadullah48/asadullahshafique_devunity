@@ -67,3 +67,6 @@ venv/
 
 # eval reports (regenerated; CI uploads them as artifacts)
 eval-report.json
+
+# Serena local config (per-machine; never commit)
+.serena/
