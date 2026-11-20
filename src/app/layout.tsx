@@ -45,7 +45,7 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
-    // "Systems Engineer", not "Developer". The distinction is the whole
+    // "System Engineer", not "Developer". The distinction is the whole
     // positioning: a developer writes the agent; a systems engineer is
     // accountable for whether it can be trusted in production — which is what
     // the orchestration, guardrail and eval layers in this repo exist for.

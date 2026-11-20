@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
 import { AgentMethodologyEvidence, METHODOLOGY_TITLES } from "@/components/AgentMethodologyEvidence";
+import { OG_IMAGE } from "@/lib/article-seo";
+import { BASE_URL } from "@/lib/seo";
 
+const TITLE = "How I Build Agents | Asadullah Shafique";
+const DESCRIPTION = "Harness, loop, and graph: controls, tests, and routing in my synthetic-data reference projects.";
+
+// Own openGraph, or the root layout's (homepage url + title) is inherited.
 export const metadata: Metadata = {
-  title: "How I Build Agents | Asadullah Shafique",
-  description: "Harness, loop, and graph: controls, tests, and routing in my synthetic-data reference projects.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/how-i-build-agents" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    type: "article",
+    url: `${BASE_URL}/how-i-build-agents`,
+    images: [OG_IMAGE],
+  },
 };
 
 export default function HowIBuildAgentsPage() {
