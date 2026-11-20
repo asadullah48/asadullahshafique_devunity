@@ -243,7 +243,7 @@ This is verified by an eval case; do not refactor that exception handling withou
 - Design tokens live in `src/app/globals.css`. `:root` **is** dark ("Midnight Carbon"); `.light` is the opt-in override. Retheming
   means editing the token block, never the components.
 - Do not reintroduce literal hex or `zinc-*` in components. Use `brand` / `brand-soft` / `surface-N` / `muted-foreground`.
-  `--brand` (`#00F2FF`) is for fills, hairlines, glows and short labels; `--brand-soft` (`#57DEEB`) is for sustained body copy —
+  `--brand` (`#2CD4DD`; the full `#00F2FF` is `--primary`) is for fills, hairlines, glows and short labels; `--brand-soft` (`#57DEEB`) is for sustained body copy —
   full-saturation cyan vibrates in paragraph-length text on near-black.
 - `--violet` (`#8B5CF6`) is **ambient only** (aurora, glow, mesh). Never on a clickable control. Cyan is the only interactive color.
 - Two files intentionally keep literal hex: `opengraph-image.tsx` (Satori/Edge cannot resolve CSS custom properties) and

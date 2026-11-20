@@ -55,7 +55,7 @@
              intact — it still reads unmistakably as the same brand — while
              removing the glare. Contrast against --background stays ~10:1, so
              this is a readability gain as well as a taste one. */
-          --brand: 183 72% 52%;              /* #2FD2DA — fills, hairlines, glow */
+          --brand: 183 72% 52%;              /* #2CD4DD — fills, hairlines, glow */
           /* Full-saturation cyan chromatically vibrates in sustained body copy
              on near-black. `--brand-soft` is the reading-safe sibling: use it
              for paragraphs and long labels; use --brand for anything that is
