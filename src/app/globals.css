@@ -411,8 +411,9 @@
 
 /* ============================================================================
    AI-SYSTEM MOTION PRIMITIVES
-   Shared vocabulary for "the machine is alive/working". Every one is
-   transform/opacity only so they stay on the compositor.
+   Shared vocabulary for "the machine is alive/working". All are
+   transform/opacity (compositor) EXCEPT `data-flow`, which animates
+   stroke-dashoffset and repaints. Keep it on small SVG strokes only.
    ========================================================================= */
 
 /* Breathing pulse — idle "system online" heartbeat. */
