@@ -386,11 +386,11 @@ export default function ResumePage() {
                   <h1 className="text-4xl font-bold text-foreground">Asadullah Shafique</h1>
                 </div>
                 <p className="text-brand font-medium text-lg mb-1 ml-11">
-                  Agentic AI Engineer | Multi-Agent Systems Architect | Enterprise AI Strategist
+                  Agentic AI System Engineer
                 </p>
                 <p className="text-muted-foreground text-sm mb-4 ml-11 max-w-2xl leading-relaxed">
-                  Bridging AI potential with financial services reality through orchestration,
-                  compliance, and scalable adoption.
+                  I build multi-agent systems with orchestration, guardrails and tests. My reference
+                  projects use synthetic data.
                 </p>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground ml-11">
                   <span className="flex items-center gap-1.5">
@@ -458,7 +458,7 @@ export default function ResumePage() {
         {/* Summary */}
         <Section title="Professional Summary" icon={<Briefcase className="w-5 h-5" />}>
           <p className="text-foreground/80 leading-relaxed">
-            Agentic AI Engineer building multi-agent systems for regulated industries, backed by{" "}
+            Agentic AI System Engineer building multi-agent systems with orchestration, guardrails and tests, backed by{" "}
             <span className="text-foreground font-medium">25+ years</span> of operating a manufacturing business.
             Most agentic pilots in financial services die at the compliance review — not because the models are
             weak, but because a system that cannot show <em>why</em> it reached a conclusion cannot be signed off
