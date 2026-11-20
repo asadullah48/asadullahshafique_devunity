@@ -64,7 +64,11 @@ export function HeroSection() {
             COPY COLUMN — hierarchy reads top to bottom:
             identity -> role -> thesis -> supporting -> capabilities -> action.
             --------------------------------------------------------------- */}
-        <Reveal className="reveal-x flex-1 text-center lg:text-start">
+        {/* Below lg the column is a flex stack so the actions can sit right
+            after the thesis: at 390x844 the buttons started at 932px, below
+            the first screen. Visual order only; DOM and copy are unchanged,
+            and the paragraphs hold no focusable elements, so tab order is too. */}
+        <Reveal className="reveal-x flex flex-1 flex-col items-center text-center lg:block lg:text-start">
           <Reveal
             step={2}
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-4 py-1.5"
@@ -98,11 +102,11 @@ export function HeroSection() {
 
           {/* Positioning line for regulated-workflow (UAE-facing) readers,
               placed directly under the thesis. */}
-          <p className="mb-5 max-w-[62ch] text-pretty font-medium leading-relaxed text-brand-soft">
+          <p className="order-1 mb-5 mt-10 max-w-[62ch] text-pretty font-medium leading-relaxed text-brand-soft lg:order-none lg:mt-0">
             {t("hero.positioning")}
           </p>
 
-          <p className="mb-8 max-w-[62ch] text-pretty leading-relaxed text-muted-foreground">
+          <p className="order-1 mb-8 max-w-[62ch] text-pretty leading-relaxed text-muted-foreground lg:order-none">
             {t("hero.supporting")}
           </p>
 
@@ -110,7 +114,7 @@ export function HeroSection() {
               without repeating the per-system pitch Projects.tsx and
               ProofStrip already make with citations — this line points at
               the mechanism (source-linked claims), not the systems. */}
-          <p className="mb-8 max-w-[62ch] text-pretty text-sm leading-relaxed text-muted-foreground/80">
+          <p className="order-1 mb-8 max-w-[62ch] text-pretty text-sm leading-relaxed text-muted-foreground/80 lg:order-none">
             {t("hero.ecosystemNote")}
           </p>
 
@@ -123,7 +127,7 @@ export function HeroSection() {
               memory exists in this codebase, and claiming an agentic capability
               the system does not have is the exact failure the rest of this
               pass is correcting. */}
-          <p className="mb-10 border-s-2 border-brand/30 ps-4 font-mono text-xs leading-relaxed text-muted-foreground/80">
+          <p className="order-1 border-s-2 border-brand/30 ps-4 font-mono text-xs leading-relaxed text-muted-foreground/80 lg:order-none lg:mb-10">
             {t("hero.capabilities")}
           </p>
 
