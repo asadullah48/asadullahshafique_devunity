@@ -139,7 +139,7 @@ export function HeroSection() {
             <Button asChild variant="neon" size="lg">
               <Link href="#engagements">
                 {t("hero.hireCta")}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </Button>
 
