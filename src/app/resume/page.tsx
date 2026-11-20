@@ -502,7 +502,7 @@ export default function ResumePage() {
                       hunting for it at the foot of the page. dir/lang are
                       required: without them the bidi algorithm hands Arabic
                       to an LTR run and the punctuation migrates. */}
-                  <span dir="rtl" lang="ar" className="text-[11px] text-muted-foreground/70 flex-shrink-0">
+                  <span dir="rtl" lang="ar" className="text-[11px] text-muted-foreground flex-shrink-0">
                     {cat.ar}
                   </span>
                 </div>
@@ -817,7 +817,7 @@ export default function ResumePage() {
                         {e.certifications.map((c) => (
                           <li
                             key={c.body}
-                            className="text-xs text-muted-foreground/70 leading-relaxed"
+                            className="text-xs text-muted-foreground leading-relaxed"
                           >
                             <span className="text-muted-foreground/90 font-medium">
                               {c.body}

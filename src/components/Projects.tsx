@@ -1683,7 +1683,7 @@ function ProjectCard({
                 {/* tabular-nums so metric values line up column-to-column
                     instead of jittering with proportional digits. */}
                 <div className={`font-display font-bold text-sm tabular-nums ${tone.accent}`}>{m.value}</div>
-                <div className="text-muted-foreground/70 text-xs mt-0.5">{m.label}</div>
+                <div className="text-muted-foreground text-xs mt-0.5">{m.label}</div>
               </div>
             ))}
           </div>
@@ -1695,7 +1695,7 @@ function ProjectCard({
             just be the tech list twice. */}
         <div className="mb-5">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-eyebrow uppercase text-muted-foreground/60">
+            <span className="text-eyebrow uppercase text-muted-foreground">
               {terminalView ? labels.terminalView : labels.stack}
             </span>
             <button
@@ -1706,7 +1706,7 @@ function ProjectCard({
               aria-pressed={terminalView}
               aria-label={terminalView ? labels.showChips : labels.showTerminal}
               title={terminalView ? labels.showChips : labels.showTerminal}
-              className="rounded-sm p-1 text-muted-foreground/70 transition-colors duration-200 hover:bg-brand/10 hover:text-brand"
+              className="rounded-sm p-1 text-muted-foreground transition-colors duration-200 hover:bg-brand/10 hover:text-brand"
             >
               {terminalView ? <LayoutGrid className="h-3.5 w-3.5" /> : <Terminal className="h-3.5 w-3.5" />}
             </button>
@@ -1726,7 +1726,7 @@ function ProjectCard({
                 <span className="h-2 w-2 rounded-full bg-surface-3" />
                 <span className="h-2 w-2 rounded-full bg-surface-3" />
                 <span className="h-2 w-2 rounded-full bg-surface-3" />
-                <span className="ml-1.5 truncate text-muted-foreground/60">{project.id}</span>
+                <span className="ml-1.5 truncate text-muted-foreground">{project.id}</span>
               </div>
               <p className="text-brand">$ inspect --stack</p>
               <ul className="mt-1 space-y-0.5">
@@ -2078,7 +2078,7 @@ export function ProjectsSection() {
                 <span className="flex-1 text-sm text-muted-foreground">
                   {project.tagline}
                 </span>
-                <span className="font-mono text-xs tabular-nums text-muted-foreground/70">
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
                   {project.metrics?.[0]?.value} {project.metrics?.[0]?.label}
                 </span>
                 {project.demo && (
@@ -2118,7 +2118,7 @@ export function ProjectsSection() {
                   </a>
                 )}
                 {project.liveA2a && (
-                  <span className="font-mono text-xs text-muted-foreground/70">{project.liveA2a.note}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{project.liveA2a.note}</span>
                 )}
                 {project.github && (
                   <a

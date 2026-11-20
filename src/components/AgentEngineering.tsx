@@ -230,7 +230,7 @@ export default function AgentEngineering() {
                 {i < STACK.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="font-mono text-xs text-muted-foreground/40"
+                    className="font-mono text-xs text-muted-foreground"
                   >
                     →
                   </span>
@@ -243,7 +243,7 @@ export default function AgentEngineering() {
             {t("agentEngineering.closing")}
           </p>
 
-          <p className="mt-6 text-center font-mono text-sm text-muted-foreground/70">
+          <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
             {t("agentEngineering.footer")}
           </p>
         </Reveal>

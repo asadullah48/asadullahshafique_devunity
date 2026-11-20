@@ -216,10 +216,10 @@ export function AgentEcosystem({ referenceCount }: { referenceCount: number }) {
                     dir="ltr"
                     className="row-start-1 col-start-3 sm:col-start-4 self-center flex items-center gap-2"
                   >
-                    <span className="hidden sm:inline font-mono text-xs text-muted-foreground/50 transition-colors duration-200 group-hover:text-brand-soft">
+                    <span className="hidden sm:inline font-mono text-xs text-muted-foreground transition-colors duration-200 group-hover:text-brand-soft">
                       {`${GITHUB_OWNER}/${item.id}`}
                     </span>
-                    <Github className="w-4 h-4 shrink-0 text-muted-foreground/40 transition-colors duration-200 group-hover:text-brand" />
+                    <Github className="w-4 h-4 shrink-0 text-muted-foreground transition-colors duration-200 group-hover:text-brand" />
                   </div>
                 </a>
               </li>
@@ -227,11 +227,11 @@ export function AgentEcosystem({ referenceCount }: { referenceCount: number }) {
             <li className="grid grid-cols-[2rem_1fr] items-baseline gap-x-4 py-4">
               <span
                 dir="ltr"
-                className="font-mono text-xs text-muted-foreground/50 tabular-nums ps-1"
+                className="font-mono text-xs text-muted-foreground tabular-nums ps-1"
               >
                 {`+${referenceCount - FEATURED.length}`}
               </span>
-              <span className="text-muted-foreground/70 text-sm">
+              <span className="text-muted-foreground text-sm">
                 {copy.more}
               </span>
             </li>
@@ -252,7 +252,7 @@ export function AgentEcosystem({ referenceCount }: { referenceCount: number }) {
               >
                 {stat.value}
               </div>
-              <div className="text-eyebrow uppercase text-muted-foreground/70 mt-1.5">
+              <div className="text-eyebrow uppercase text-muted-foreground mt-1.5">
                 {stat.label}
               </div>
             </div>

@@ -128,7 +128,7 @@ export default function BlogIndexPage() {
                     className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
                   >
                     {category.label}
-                    <span className="text-xs tabular-nums text-muted-foreground/70">{articles.length}</span>
+                    <span className="text-xs tabular-nums text-muted-foreground">{articles.length}</span>
                   </a>
                 </li>
               ))}

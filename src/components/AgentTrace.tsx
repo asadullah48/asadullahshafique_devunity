@@ -249,7 +249,7 @@ export default function AgentTrace() {
                   </p>
                 </div>
 
-                <p className="mt-5 font-mono text-xs text-muted-foreground/70">
+                <p className="mt-5 font-mono text-xs text-muted-foreground">
                   <span className="text-brand-soft">
                     {t("trace.fieldSource")}:{" "}
                   </span>
