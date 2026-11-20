@@ -25,7 +25,7 @@ This file sits in `docs/` instead of improve-ui's default `design-plans/` folder
 | # | Problem | Evidence | Proposed change | Scope | Confidence |
 | --- | --- | --- | --- | --- | --- |
 | 1 | On phones, the hero's primary action is below the first screen. | Measured at 390×844: `a[href="#engagements"]` top = **932px** (screen height 844). At 1440×900 it is at 724px, inside the first screen. Before the buttons, the mobile column stacks the badge, name, title, thesis and three paragraphs (`Hero.tsx`), whose comment states the order "identity → role → thesis → supporting → capabilities → action". | On screens below `lg`, show the button row and secondary links right after the thesis, and the three supporting paragraphs and capability line after them, using CSS `order` (DOM and copy unchanged, desktop unchanged). | `Hero.tsx`, mobile only | High (measured) |
-| 2 | Small helper text drawn at 40–70% alpha fails the contrast the token system was built to give. | `--muted-foreground` on `--background` = 6.77:1 (dark). At `/70` → 3.74:1, `/60` → 3.01:1, `/50` → 2.40:1, `/40` → 1.92:1 (WCAG AA for small text is 4.5:1). 29 `text-muted-foreground/{40,50,60,70}` uses in live components, e.g. `Contact.tsx` affiliations note at `text-[11px] … /50`. | Use the token at full strength, `text-muted-foreground`, on those text nodes. Borders and backgrounds are untouched. | live-path components + `/blog`, `/resume` | High (computed) |
+| 2 | Small helper text drawn at 40–70% alpha fails the contrast the token system was built to give. | `--muted-foreground` on `--background` = 6.77:1 (dark). At `/70` → 3.74:1, `/60` → 3.01:1, `/50` → 2.40:1, `/40` → 1.92:1 (WCAG AA for small text is 4.5:1). 26 `text-muted-foreground/{40,50,60,70}` uses in live components, e.g. `Contact.tsx` affiliations note at `text-[11px] … /50`. | Use the token at full strength, `text-muted-foreground`, on those text nodes. Borders and backgrounds are untouched. | live-path components + `/blog`, `/resume` | High (computed) |
 | 3 | Shared links to `/how-i-build-agents` and `/resume` show the homepage's card and URL. | Built HTML: `/how-i-build-agents` has canonical `/how-i-build-agents` but `og:url` = homepage and `og:title` = the homepage title. `/resume` has `og:url` = homepage and no canonical. Cause: the root layout's `openGraph` (with `url`) is inherited by every route that does not set its own. | Give both routes their own `openGraph` (title, description, url, `OG_IMAGE`) and `/resume` a canonical, following the pattern `/blog` already uses. | 2 route metadata files | High (built output) |
 
 ## Improve first
@@ -83,3 +83,17 @@ Rules fetched from `vercel-labs/writing-guidelines` (written for docs; applied o
   so it is reported, not changed.
 - 16 of 483 English strings use an em dash as punctuation. That is a style rule from docs writing, so it is not applied
   site-wide.
+
+## Content mismatches
+Status as of 2026-11-20. FIXED = changed on this branch. OPEN = needs Asadullah. DEFERRED = fixed elsewhere, waiting on a merge.
+
+| # | What was shown | What is true | Where | Status |
+| --- | --- | --- | --- | --- |
+| 1 | /resume role line "Agentic AI Engineer \| Multi-Agent Systems Architect \| Enterprise AI Strategist", also in the meta and OG description | "Agentic AI System Engineer" | `src/app/resume/page.tsx` header, `src/app/resume/layout.tsx` | FIXED (`8686e59`, wording from Asadullah) |
+| 2 | "financial services reality" (positioning line, meta, OG) and "regulated industries" (summary) on /resume | Not backed by `portfolio.json` | `src/app/resume/page.tsx`, `src/app/resume/layout.tsx` | FIXED (`8686e59`). Still OPEN: the summary's next sentence, "Most agentic pilots in financial services die at the compliance review…" (`src/app/resume/page.tsx:463`), was outside the requested change |
+| 3 | Discord invite `kXfEYVGX`, recorded as dead on 2026-11-17 | Unknown until Asadullah picks the invite | 9 places: `About.tsx:70`, `Blog.tsx:165`, `Contact.tsx:238`, `Discord.tsx:10`, `Footer.tsx:64`, `Navbar.tsx:192`, `Navbar.tsx:309`, `OpenSource.tsx:157`, `backend/knowledge/portfolio.json:37` | OPEN |
+| 4 | The live site (`origin/main`) title says "Agentic AI Systems Engineer" | "Agentic AI System Engineer" | `origin/main:src/app/layout.tsx:52`, `:58` | DEFERRED (fixed in PR #30; lands when it merges) |
+| 5 | CLAUDE.md said `--brand` is `#00F2FF`; the `globals.css` comment said `#2FD2DA` | `--brand` = `183 72% 52%` = `#2CD4DD` (script); `#00F2FF` is `--primary` | `CLAUDE.md:246`, `src/app/globals.css:58` | FIXED (`dd6928d`). Still OPEN: `--brand-soft` is `#7CD5DE`, but CLAUDE.md:246 says `#57DEEB` and the `globals.css:63` comment says `#7FD6E0` |
+| 6 | The hero "Hire me" arrow pointed right on /ar (RTL) | It should point at the reading edge (left) | `src/components/Hero.tsx:142` | FIXED (`5fa4be5`) |
+| 7 | Section `h2` sizes differ (`text-3xl` to `text-5xl`) | No written rule says which scale is right | see baseline-ui section above | OPEN |
+| 8 | This audit said 29 faded-text uses | The contrast commit `716f5bb` changed 26 | `docs/ui-audit.md`, Finding 2 | FIXED (this commit) |
