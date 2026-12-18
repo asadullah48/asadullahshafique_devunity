@@ -1,5 +1,5 @@
 # Asadullah Shafique
-**Agentic AI Systems Engineer — multi-agent orchestration, MCP, deterministic guardrails, evaluation**
+**Agentic AI System Engineer — multi-agent orchestration, MCP, deterministic guardrails, evaluation**
 
 Karachi, Pakistan · open to remote and UAE roles · +92 321 3771445 · asadullahshafique@hotmail.com
 [Portfolio](https://asadullahshafique-devunity.vercel.app) · [GitHub](https://github.com/asadullah48) · [LinkedIn](https://www.linkedin.com/in/asadullah-shafique-a00679325/)
