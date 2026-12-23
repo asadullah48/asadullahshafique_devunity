@@ -460,7 +460,7 @@ export default function ResumePage() {
           <p className="text-foreground/80 leading-relaxed">
             Agentic AI System Engineer building multi-agent systems with orchestration, guardrails and tests, backed by{" "}
             <span className="text-foreground font-medium">25+ years</span> of operating a manufacturing business.
-            Most agentic pilots in financial services die at the compliance review — not because the models are
+            Agentic pilots in financial services can stall at the compliance review — not because the models are
             weak, but because a system that cannot show <em>why</em> it reached a conclusion cannot be signed off
             by a second line of defence. My work makes that reviewable: typed orchestration with an auditable
             route, a written constitution with a deterministic layer that needs no model, and evaluation that
