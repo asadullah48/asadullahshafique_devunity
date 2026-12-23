@@ -254,7 +254,7 @@ const experience = [
       "Implemented MCP interoperability so agent capability is exposed as read-only tools on a protocol server, verified against a live client, instead of as bespoke HTTP endpoints",
       "Architected deterministic guardrails from a written constitution, with a pattern layer that needs no model — verified blocking 4 of 4 violations with no model reachable, so enforcement survives a provider outage",
       "Architected the Textile ERP Platform — order lifecycle, four auto-billing types, party ledgers and BOM inventory — to digitize Pakistan's textile value chain",
-      "Founded and operate a CMT stitching unit of 30–35 staff, running the full manufacturing lifecycle from sample fabric and design analysis through machine allocation, bulk production and inspection",
+      "Founded and operate a small CMT stitching unit, running the full manufacturing lifecycle from sample fabric and design analysis through machine allocation, bulk production and inspection",
       "Lead the business's digital marketing across social channels and lead-generation funnels",
     ],
   },
