@@ -1,5 +1,5 @@
 # Asadullah Shafique
-**Agentic AI Systems Engineer — multi-agent orchestration, MCP, deterministic guardrails, evaluation**
+**Agentic AI System Engineer — multi-agent orchestration, MCP, deterministic guardrails, evaluation**
 
 Karachi, Pakistan · open to remote and UAE roles · +92 321 3771445 · asadullahshafique@hotmail.com
 [Portfolio](https://asadullahshafique-devunity.vercel.app) · [GitHub](https://github.com/asadullah48) · [LinkedIn](https://www.linkedin.com/in/asadullah-shafique-a00679325/)
@@ -9,7 +9,7 @@ Karachi, Pakistan · open to remote and UAE roles · +92 321 3771445 · asadulla
 
 ## Summary
 
-Agentic AI engineer who builds multi-agent systems that can be audited: typed orchestration with a recorded route, a written constitution enforced *before* any model call, and evaluations that read the execution trace instead of trusting the prose. Every flagship project below is open source, runs its tests without an API key, and has a live demo or repository a reviewer can check. Brings 25+ years in textile manufacturing and sourcing, including founding and running a 30–35 person production unit, so the systems are built for real operating constraints, not demos.
+Agentic AI engineer who builds multi-agent systems that can be audited: typed orchestration with a recorded route, a written constitution enforced *before* any model call, and evaluations that read the execution trace instead of trusting the prose. Every flagship project below is open source, runs its tests without an API key, and has a live demo or repository a reviewer can check. Brings 25+ years in textile manufacturing and sourcing, including founding and running a small CMT stitching unit, so the systems are built for real operating constraints, not demos.
 
 ## Core Skills
 
@@ -62,10 +62,10 @@ Agentic AI engineer who builds multi-agent systems that can be audited: typed or
 - **CMT system:** production and billing for my own stitching unit, in daily use there: order lifecycle to dispatch, QC sessions, four bill series, party ledgers, 24 migrations.
 - **Paid Growth, Measured** (read-only live demo): ad-agency workspace where ad copy is built only from client-approved facts and every report number is a frozen, sourced snapshot; 29 tests, also run against PostgreSQL 16.
 
-### 21 open-source multi-agent reference implementations
+### Open-source multi-agent reference implementations
 [Repositories](https://github.com/asadullah48?tab=repositories)
 
-Distinct domains (legacy-code transpilation, zero-trust MCP security, DAG workflows with approvals, inventory forecasting, and more), each with its own FastAPI gateway, Docker/Kubernetes configs and test suite: 736 test functions in aggregate (6 of the 21 run them in CI). Twenty run on synthetic data; they demonstrate architecture, not production traffic.
+Distinct domains (legacy-code transpilation, zero-trust MCP security, DAG workflows with approvals, inventory forecasting, and more), each with its own FastAPI gateway, Docker/Kubernetes configs and its own test suite. They demonstrate architecture, not production traffic.
 
 ## Experience
 
@@ -74,7 +74,7 @@ Distinct domains (legacy-code transpilation, zero-trust MCP security, DAG workfl
 - Made governance structural rather than prompt-based: separation of powers between agents, pre-model constitutional screens, read-only tool contracts and trace-reading evaluations.
 
 ### Founder & CEO — Texcot Embroidery Sourcing House (CMT stitching unit), Karachi · 2020 – Present
-- Founded and run a CMT stitching unit of 30–35 staff across the full lifecycle: sample and design analysis, machine allocation, bulk production and inspection.
+- Founded and run a small CMT stitching unit across the full lifecycle: sample and design analysis, machine allocation, bulk production and inspection.
 - Built and run the unit's own production and billing software (CMT system above); lead the business's digital marketing.
 
 ### Marketing Manager — JK Embroidery, Karachi · 2016 – 2020

@@ -19,7 +19,7 @@ export function GitHubStatsStrip() {
   // Loading state — subtle pulse so the layout doesn't jump
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-8 mt-12 text-muted-foreground/70">
+      <div className="flex items-center justify-center gap-8 mt-12 text-muted-foreground">
         <span className="text-xs animate-pulse">Loading GitHub stats…</span>
       </div>
     );

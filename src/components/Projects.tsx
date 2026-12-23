@@ -619,7 +619,7 @@ const PROJECTS_EN: Project[] = [
     title: "FinAgent-Nexus: Multi-Agent Financial Intelligence",
     status: "Completed",
     tagline: "Agentic AI adoption for financial services",
-    problem: "Most agentic pilots in financial services die at the compliance review, not because the models are weak, but because a system that cannot show why it reached a conclusion cannot be signed off by a second line of defence. A control a model can argue its way past is not a control.",
+    problem: "Agentic pilots in financial services can stall at the compliance review, not because the models are weak, but because a system that cannot show why it reached a conclusion cannot be signed off by a second line of defence. A control a model can argue its way past is not a control.",
     solution: "Three specialised agents, MarketAnalyst, ComplianceOfficer and WealthStrategist, on a fixed Plan-Act-Verify state machine rather than a conversation. Compliance is structural: no agent holds two of the three powers (market data, setting weights, rendering the verdict), and there is deliberately no graph edge from drafting a recommendation to approving one, so verification cannot be skipped under load or disabled by a flag. Shari'ah and regulatory principles live in a versioned constitution reviewed like code, and anything expressible as arithmetic is settled in Python with no model involved.",
     impact: "A full compliance screen runs in under 2ms with zero model calls, settling 8 of 14 principles by arithmetic, reproducible offline at no marginal cost. Every run writes a hash-chained, tamper-evident audit trail. 94 tests pass with no API key and no network, and the screening engine is deployed live and interactive, so every figure here can be checked in one click.",
     description: "An autonomous multi-agent system automating wealth management research and Sharia-compliant regulatory checks.",
@@ -760,7 +760,7 @@ const PROJECTS_EN: Project[] = [
     id: "stitching-packing",
     title: "CMT Stitching & Packing System",
     status: "Featured",
-    tagline: "Runs production and billing at my own CMT stitching unit",
+    tagline: "Prototype built for my own stitching unit",
     description: "Production management for a Cut-Make-Trim stitching and packing business: order lifecycle from pending to dispatched, stitching and packing sessions with QC, four bill series generated on dispatch from rate templates, cash and bank accounts, party ledgers with CSV/XLSX export, BOM inventory, and public read-only bill links.",
     tech: ["Next.js 15", "FastAPI", "SQLAlchemy 2", "PostgreSQL", "Alembic", "TypeScript"],
     github: "https://github.com/asadullah48/cmt-stitching-system",
@@ -1433,7 +1433,7 @@ const PROJECTS_AR: Project[] = [
     id: "stitching-packing",
     title: "نظام CMT للتخييط والتعبئة",
     status: "Featured",
-    tagline: "يدير الإنتاج والفوترة في وحدة التخييط الخاصة بي",
+    tagline: "نموذج أولي مبني لوحدة الخياطة الخاصة بي",
     description: "إدارة الإنتاج لأعمال التخييط والتعبئة (القص والخياطة والتشطيب): دورة حياة الطلب من الانتظار حتى الشحن، وجلسات التخييط والتعبئة مع فحص الجودة، وأربع سلاسل فواتير تُنشأ عند الشحن من قوالب الأسعار، وحسابات النقد والبنك، ودفاتر الأطراف مع تصدير CSV/XLSX، ومخزون قائمة المواد، وروابط فواتير عامة للقراءة فقط.",
     tech: ["Next.js 15", "FastAPI", "SQLAlchemy 2", "PostgreSQL", "Alembic", "TypeScript"],
     github: "https://github.com/asadullah48/cmt-stitching-system",
@@ -1683,7 +1683,7 @@ function ProjectCard({
                 {/* tabular-nums so metric values line up column-to-column
                     instead of jittering with proportional digits. */}
                 <div className={`font-display font-bold text-sm tabular-nums ${tone.accent}`}>{m.value}</div>
-                <div className="text-muted-foreground/70 text-xs mt-0.5">{m.label}</div>
+                <div className="text-muted-foreground text-xs mt-0.5">{m.label}</div>
               </div>
             ))}
           </div>
@@ -1695,7 +1695,7 @@ function ProjectCard({
             just be the tech list twice. */}
         <div className="mb-5">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-eyebrow uppercase text-muted-foreground/60">
+            <span className="text-eyebrow uppercase text-muted-foreground">
               {terminalView ? labels.terminalView : labels.stack}
             </span>
             <button
@@ -1706,7 +1706,7 @@ function ProjectCard({
               aria-pressed={terminalView}
               aria-label={terminalView ? labels.showChips : labels.showTerminal}
               title={terminalView ? labels.showChips : labels.showTerminal}
-              className="rounded-sm p-1 text-muted-foreground/70 transition-colors duration-200 hover:bg-brand/10 hover:text-brand"
+              className="rounded-sm p-1 text-muted-foreground transition-colors duration-200 hover:bg-brand/10 hover:text-brand"
             >
               {terminalView ? <LayoutGrid className="h-3.5 w-3.5" /> : <Terminal className="h-3.5 w-3.5" />}
             </button>
@@ -1726,7 +1726,7 @@ function ProjectCard({
                 <span className="h-2 w-2 rounded-full bg-surface-3" />
                 <span className="h-2 w-2 rounded-full bg-surface-3" />
                 <span className="h-2 w-2 rounded-full bg-surface-3" />
-                <span className="ml-1.5 truncate text-muted-foreground/60">{project.id}</span>
+                <span className="ml-1.5 truncate text-muted-foreground">{project.id}</span>
               </div>
               <p className="text-brand">$ inspect --stack</p>
               <ul className="mt-1 space-y-0.5">
@@ -1955,7 +1955,7 @@ export function ProjectsSection() {
             argues individual platforms in depth. Index first, then depth -
             a reviewer checking coverage should not have to scroll a few
             dozen cards to find out how many platforms there are. */}
-        <AgentEcosystem />
+        <AgentEcosystem referenceCount={reference.length} />
 
         {/* ------------------------------------------------------------------
             TIER 1 — FLAGSHIP. Two columns, not three, so these cards are
@@ -2078,7 +2078,7 @@ export function ProjectsSection() {
                 <span className="flex-1 text-sm text-muted-foreground">
                   {project.tagline}
                 </span>
-                <span className="font-mono text-xs tabular-nums text-muted-foreground/70">
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
                   {project.metrics?.[0]?.value} {project.metrics?.[0]?.label}
                 </span>
                 {project.demo && (
@@ -2118,7 +2118,7 @@ export function ProjectsSection() {
                   </a>
                 )}
                 {project.liveA2a && (
-                  <span className="font-mono text-xs text-muted-foreground/70">{project.liveA2a.note}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{project.liveA2a.note}</span>
                 )}
                 {project.github && (
                   <a

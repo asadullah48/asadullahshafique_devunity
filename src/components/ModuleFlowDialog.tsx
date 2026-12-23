@@ -81,7 +81,7 @@ export function ModuleFlowDialog({
 
         <FlowDiagram flow={flow} locale={locale} />
 
-        <p className="text-muted-foreground/70 text-xs leading-relaxed -mt-2">
+        <p className="text-muted-foreground text-xs leading-relaxed -mt-2">
           {flow.caption[locale]}
         </p>
 
@@ -319,7 +319,7 @@ function RadialFlow({ flow, locale }: { flow: ModuleFlow; locale: "en" | "ar" })
             <div dir="ltr" className="font-mono text-[11px] font-semibold text-foreground leading-tight">
               {node.label[locale]}
             </div>
-            <p className="text-muted-foreground/70 text-[10px] leading-tight mt-0.5">{node.detail[locale]}</p>
+            <p className="text-muted-foreground text-[10px] leading-tight mt-0.5">{node.detail[locale]}</p>
           </div>
         </Fragment>
       ))}

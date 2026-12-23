@@ -116,9 +116,9 @@ consider the practice's real start (the agentic work dates from Jan 2025).
 > • Implemented Constitutional AI as SDK guardrails with a model-free deterministic layer, so
 >   enforcement survives provider outages.
 > • Wrote trace-based eval suites (routing, constitution, portfolio) wired into CI.
-> • Open-sourced deterministic-control projects: OrchestratorX (model-free routing, 41 tests, no API
+> • Open-sourced deterministic-control projects: OrchestratorX (model-free routing, 70 tests passing (run 12 Nov 2026, main f077fcc), no API
 >   keys), ProtoBridge (MCP + A2A at the wire level, 75 tests passing (verified 9 Nov 2026, main 9b43a3d)), GuardrailAI (OFAC / AML / HIPAA
->   pattern checks on synthetic data, 42 tests).
+>   pattern checks on synthetic data, 53 tests passing (run 12 Nov 2026, main 8112ddd)).
 >
 > Skills: OpenAI Agents SDK · Model Context Protocol · LangGraph · FastAPI · Next.js
 

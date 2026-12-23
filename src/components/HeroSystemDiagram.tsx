@@ -213,7 +213,7 @@ export default function HeroSystemDiagram() {
         </g>
       </svg>
 
-      <figcaption className="mt-4 text-center font-mono text-[11px] leading-relaxed text-muted-foreground/70">
+      <figcaption className="mt-4 text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
         Star topology — only the orchestrator routes.
         <br />
         Tools and the output guard sit on the one specialist that writes prose.

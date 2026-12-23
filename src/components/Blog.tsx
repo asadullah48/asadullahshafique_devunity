@@ -125,7 +125,7 @@ export function BlogSection({ posts }: { posts: { en: PostSummary[]; ar: PostSum
               states as its own. They are not rewritten — that would falsify
               the historical record — but they are framed as the article's
               claims, not as metrics this site verifies. */}
-          <p className="mx-auto mt-3 max-w-xl text-pretty text-xs text-muted-foreground/70">
+          <p className="mx-auto mt-3 max-w-xl text-pretty text-xs text-muted-foreground">
             {t("blog.historicalNote")}
           </p>
         </Reveal>

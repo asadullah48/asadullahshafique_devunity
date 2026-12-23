@@ -154,7 +154,7 @@ const Contact = () => {
         <Reveal className="max-w-5xl mx-auto mb-20 text-center">
           <div
             dir="ltr"
-            className="text-eyebrow font-mono text-muted-foreground/50 uppercase tracking-[0.16em] mb-4"
+            className="text-eyebrow font-mono text-muted-foreground uppercase tracking-[0.16em] mb-4"
           >
             {t("contact.affiliationsTitle")}
           </div>
@@ -164,13 +164,13 @@ const Contact = () => {
                 <p className="text-sm font-semibold text-foreground/80">
                   {t(`contact.${a.id}`)}
                 </p>
-                <p className="text-xs text-muted-foreground/70 mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   {t(`contact.${a.id}Role`)}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-muted-foreground/50 mt-5">
+          <p className="text-[11px] text-muted-foreground mt-5">
             {t("contact.affiliationsNote")}
           </p>
         </Reveal>

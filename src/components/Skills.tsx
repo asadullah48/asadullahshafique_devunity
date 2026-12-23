@@ -549,7 +549,7 @@ export function SkillsSection() {
                     {`// ${role.toLowerCase().replace(/ /g, "_")}`}
                   </span>
                   <div className="flex-1 h-px bg-brand/15" />
-                  <span className="text-xs text-muted-foreground/70">{skills.length} tools</span>
+                  <span className="text-xs text-muted-foreground">{skills.length} tools</span>
                 </div>
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
                   {skills.map((skill) => (

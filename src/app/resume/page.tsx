@@ -86,9 +86,9 @@ const mastery = [
 const flagship = [
   {
     name: "The Autonomous Agent Ecosystem",
-    tagline: "21 open-source platforms, one per problem domain",
+    tagline: "Open-source platforms, one per problem domain",
     impact:
-      "21 multi-agent platforms, each with its own FastAPI gateway, Helm chart, test suite and public repository — reference implementations running on synthetic domain data. 736 test functions across the 21 repositories, counted from source on 2026-09-10; 6 of them run those tests in CI. All open source.",
+      "Multi-agent platforms, each with its own FastAPI gateway, Helm chart, test suite and public repository — reference implementations running on synthetic domain data. All open source.",
     href: "https://github.com/asadullah48?tab=repositories",
     stack: ["FastAPI", "Pytest", "Helm"],
     shipped: true,
@@ -166,7 +166,7 @@ const hackathons = [
     name: "Agent Factory (H5)",
     year: "2025",
     tier: "Completed",
-    description: "General Agent (Claude Code) manufactures Custom Agents (OpenAI Agents SDK). SKILL.md monetization. Digital FTE deployed on Kubernetes + Dapr. 117-slide deck.",
+    description: "General Agent (Claude Code) manufactures Custom Agents (OpenAI Agents SDK). SKILL.md monetization. Digital FTE deployed on Kubernetes + Dapr.",
     stack: ["Claude Code", "OpenAI SDK", "MCP", "SKILL.md", "Dapr", "K8s"],
   },
   {
@@ -236,7 +236,6 @@ const projects = [
     bullets: [
       "General Agent (Claude Code) manufactures Custom Agent (OpenAI Agents SDK)",
       "SKILL.md files as portable, reusable, monetizable intelligence units",
-      "Digital FTE pricing model targeting OpenAI Apps ecosystem (800M users)",
       "Deployed on Kubernetes + Dapr",
     ],
     demo: null,
@@ -255,7 +254,7 @@ const experience = [
       "Implemented MCP interoperability so agent capability is exposed as read-only tools on a protocol server, verified against a live client, instead of as bespoke HTTP endpoints",
       "Architected deterministic guardrails from a written constitution, with a pattern layer that needs no model — verified blocking 4 of 4 violations with no model reachable, so enforcement survives a provider outage",
       "Architected the Textile ERP Platform — order lifecycle, four auto-billing types, party ledgers and BOM inventory — to digitize Pakistan's textile value chain",
-      "Founded and operate a CMT stitching unit of 30–35 staff, running the full manufacturing lifecycle from sample fabric and design analysis through machine allocation, bulk production and inspection",
+      "Founded and operate a small CMT stitching unit, running the full manufacturing lifecycle from sample fabric and design analysis through machine allocation, bulk production and inspection",
       "Lead the business's digital marketing across social channels and lead-generation funnels",
     ],
   },
@@ -387,11 +386,11 @@ export default function ResumePage() {
                   <h1 className="text-4xl font-bold text-foreground">Asadullah Shafique</h1>
                 </div>
                 <p className="text-brand font-medium text-lg mb-1 ml-11">
-                  Agentic AI Engineer | Multi-Agent Systems Architect | Enterprise AI Strategist
+                  Agentic AI System Engineer
                 </p>
                 <p className="text-muted-foreground text-sm mb-4 ml-11 max-w-2xl leading-relaxed">
-                  Bridging AI potential with financial services reality through orchestration,
-                  compliance, and scalable adoption.
+                  I build multi-agent systems with orchestration, guardrails and tests. My reference
+                  projects use synthetic data.
                 </p>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground ml-11">
                   <span className="flex items-center gap-1.5">
@@ -459,9 +458,9 @@ export default function ResumePage() {
         {/* Summary */}
         <Section title="Professional Summary" icon={<Briefcase className="w-5 h-5" />}>
           <p className="text-foreground/80 leading-relaxed">
-            Agentic AI Engineer building multi-agent systems for regulated industries, backed by{" "}
+            Agentic AI System Engineer building multi-agent systems with orchestration, guardrails and tests, backed by{" "}
             <span className="text-foreground font-medium">25+ years</span> of operating a manufacturing business.
-            Most agentic pilots in financial services die at the compliance review — not because the models are
+            Agentic pilots in financial services can stall at the compliance review — not because the models are
             weak, but because a system that cannot show <em>why</em> it reached a conclusion cannot be signed off
             by a second line of defence. My work makes that reviewable: typed orchestration with an auditable
             route, a written constitution with a deterministic layer that needs no model, and evaluation that
@@ -503,7 +502,7 @@ export default function ResumePage() {
                       hunting for it at the foot of the page. dir/lang are
                       required: without them the bidi algorithm hands Arabic
                       to an LTR run and the punctuation migrates. */}
-                  <span dir="rtl" lang="ar" className="text-[11px] text-muted-foreground/70 flex-shrink-0">
+                  <span dir="rtl" lang="ar" className="text-[11px] text-muted-foreground flex-shrink-0">
                     {cat.ar}
                   </span>
                 </div>
@@ -818,7 +817,7 @@ export default function ResumePage() {
                         {e.certifications.map((c) => (
                           <li
                             key={c.body}
-                            className="text-xs text-muted-foreground/70 leading-relaxed"
+                            className="text-xs text-muted-foreground leading-relaxed"
                           >
                             <span className="text-muted-foreground/90 font-medium">
                               {c.body}
