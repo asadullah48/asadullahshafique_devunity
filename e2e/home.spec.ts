@@ -28,15 +28,27 @@ test.describe("Portfolio home page", () => {
   });
 
   test("sections moved in the 2026-12-24 shortening forward from their old links", async ({ page }) => {
-    for (const [id, path] of [["marketing", "/marketing"], ["hackathons", "/projects"], ["connect-mcp", "/how-i-build-agents"]]) {
+    test.slow();
+    for (const [id, path] of [["marketing", "/marketing"], ["hackathons", "/projects"], ["connect-mcp", "/how-i-build-agents"], ["%6Darketing", "/marketing"]]) {
       for (const prefix of ["", "/ar"]) {
         await page.goto("about:blank");
         await page.goto(`${prefix || "/"}#${id}`);
-        await expect(page).toHaveURL(new RegExp(`${prefix}${path}#${id}$`));
-        await expect(page.locator(`#${id}`)).toBeInViewport();
+        // Two full page loads, so the default 5s is too tight on a busy machine.
+        const anchor = decodeURIComponent(id);
+        await expect(page).toHaveURL(new RegExp(`${prefix}${path}#${anchor}$`), { timeout: 15_000 });
+        await expect(page.locator(`#${anchor}`)).toBeInViewport();
         await expect(page.locator("h1")).toHaveCount(1);
       }
     }
+  });
+
+  test("old links to removed sections land somewhere useful", async ({ page }) => {
+    await page.goto("about:blank");
+    await page.goto("/#discord");
+    await expect(page.locator("#contact")).toBeInViewport();
+    await page.goto("about:blank");
+    await page.goto("/#open-source");
+    await expect(page).toHaveURL(/\/projects#open-source$/, { timeout: 15_000 });
   });
 
   test("guardrail challenge blocks a violation and admits a miss", async ({ page }) => {

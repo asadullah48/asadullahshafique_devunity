@@ -11,5 +11,6 @@ export function bilingualMetadata(locale: "en" | "ar", path: string, title: stri
     alternates: { canonical: url, languages: { en: path, ar: `/ar${path}`, "x-default": path } },
     // Own openGraph, or the root layout's (homepage url + title) is inherited.
     openGraph: { title, description, type: "website", url: `${BASE_URL}${url}`, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
   };
 }

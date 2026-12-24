@@ -10,6 +10,7 @@ const MOVED: Record<string, string> = {
   "#connect-mcp": "/how-i-build-agents",
   "#hackathons": "/projects",
   "#marketing": "/marketing",
+  "#open-source": "/projects",
 };
 
 /** Resolve skipped section layouts before navigating to a nested anchor.
@@ -35,9 +36,18 @@ function navigateToAnchor(hash: string) {
 export default function AnchorSettle() {
   useEffect(() => {
     const fromHash = () => {
-      const { hash, pathname } = window.location;
-      if (navigateToAnchor(hash) || !MOVED[hash]) return;
-      if (pathname === "/" || pathname === "/ar") {
+      const { pathname } = window.location;
+      let { hash } = window.location;
+      if (navigateToAnchor(hash)) return;
+      try {
+        hash = decodeURIComponent(hash);
+      } catch {
+        return;
+      }
+      if (pathname !== "/" && pathname !== "/ar") return;
+      // The Discord section is gone; the contact section carries the invite.
+      if (hash === "#discord") navigateToAnchor("#contact");
+      else if (MOVED[hash]) {
         window.location.replace(`${pathname === "/ar" ? "/ar" : ""}${MOVED[hash]}${hash}`);
       }
     };
