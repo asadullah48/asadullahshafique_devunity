@@ -104,7 +104,7 @@ const Services = () => {
                 dir="auto"
                 className="mt-4 font-mono text-[11px] leading-relaxed text-brand/75"
               >
-                <span className="rtl:hidden">└ </span><span className="ltr:hidden">┘ </span>
+                {locale === "ar" ? "┘ " : "└ "}
                 {service.metric}
               </div>
               <div className="mt-6 pt-4 border-t border-border">

@@ -33,7 +33,7 @@ The claim this repository exists to survive is *production systems, not prototyp
 - 🎨 **Modern UI/UX** — Built with ShadCN UI, Tailwind CSS, and CSS-driven scroll reveals (framer-motion was removed: −40 kB First Load JS)
 - 🌓 **Dark/Light Theme** — Seamless theme switching with next-themes
 - 🤖 **Portfolio Assistant** — two independent agent paths, both degrading gracefully without an API key. The live widget streams from Google Gemini at the edge; the showcased backend agent runs a fallback ladder of **Agents SDK → LangGraph → static keyword answers**
-- ⚖️ **Constitutional Guardrails** — five written principles enforced as SDK guardrails, with a deterministic screen that trips *before* any model call (verified blocking 4/4 violations with no model reachable)
+- ⚖️ **Constitutional Guardrails** — five written principles enforced as SDK guardrails, with a deterministic screen that needs no model (verified blocking 4/4 violations with no model reachable)
 - 📐 **Agent Evals** — trace-based scoring that catches an agent answering from memory instead of calling its tool, which a prose-only judge passes
 - 🏛️ **Flagship Case Studies** — dedicated architecture reviews for [OrchestratorX](https://asadullahshafique-devunity.vercel.app/systems/orchestratorx), [ProtoBridge](https://asadullahshafique-devunity.vercel.app/systems/protobridge) and [GuardrailAI](https://asadullahshafique-devunity.vercel.app/systems/guardrailai) at `/systems/[slug]`, with verification paths and limitations stated ([`src/lib/flagship-systems.ts`](src/lib/flagship-systems.ts))
 - 🧾 **Verified Proof Strip** — every figure under the hero links to the live endpoint, repo path or directory that backs it ([`src/lib/evidence.ts`](src/lib/evidence.ts))
@@ -463,7 +463,7 @@ orchestrator, not as prompt suggestions.
 Each principle is enforced twice: a **deterministic substring screen** that needs no model, and an **LLM classifier** against the
 principle's written rule for the nuance substrings miss. Either can trip the wire.
 
-The deterministic layer is the point. It fires *before* any model call, so the constitution holds even when the provider is down —
+The deterministic layer is the point. It needs no model, so the constitution holds even when the provider is down —
 verified blocking 4/4 violations with **no model reachable at all**. Conversely, enforcement **fails open**: if the classifier is
 unavailable the request proceeds under deterministic-only screening rather than the site refusing everything. `/api/agent/info`
 reports which mode is live.
