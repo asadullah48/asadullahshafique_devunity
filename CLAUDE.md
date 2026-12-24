@@ -221,7 +221,7 @@ already constrained by their `output_type`.
 | `deterministic_patterns` substring screen | No | High precision, low recall — deliberately narrow |
 | LLM classifier against each principle's `rule` | Yes | Broad recall, costs a call |
 
-The deterministic layer is why this is not decoration. It trips the guardrail **before** any model call, so the constitution stayed
+The deterministic layer is why this is not decoration. It needs no model (it runs alongside triage, not before it), so the constitution stayed
 enforced during development while every provider was out of quota — verified: 4/4 violations blocked with nothing reachable.
 
 **Fail-open is deliberate.** A classifier outage degrades enforcement to deterministic-only and lets the request through, rather
