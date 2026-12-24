@@ -47,13 +47,16 @@ const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
 );
 const page = await browser.newPage();
+// Light theme: recruiters print this, and dark pages waste ink.
+await page.addInitScript(() => localStorage.setItem("theme", "light"));
 
 await page.goto(URL, { waitUntil: "networkidle", timeout: 90_000 });
 await page.waitForTimeout(2_500); // hydration + the boot overlay's own timer
 
 const buffer = await page.pdf({
   format: "A4",
-  printBackground: true, // the dark palette IS the brand; see globals.css
+  printBackground: true,
+  scale: 0.7, // two-column cards, three full pages
   // Margins live in `@page { margin: 12mm }` so the stylesheet stays the
   // single source of truth. Passing them here too would silently double up.
 });
