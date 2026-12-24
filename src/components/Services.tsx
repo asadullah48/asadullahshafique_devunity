@@ -102,10 +102,10 @@ const Services = () => {
               <p className="text-muted-foreground text-sm leading-relaxed flex-grow">{service.description}</p>
               {/* Short mono label, so --brand rather than --brand-soft. */}
               <div
-                dir="ltr"
+                dir="auto"
                 className="mt-4 font-mono text-[11px] leading-relaxed text-brand/75"
               >
-                {"└ "}
+                <span className="rtl:hidden">└ </span><span className="ltr:hidden">┘ </span>
                 {service.metric}
               </div>
               <div className="mt-6 pt-4 border-t border-border">

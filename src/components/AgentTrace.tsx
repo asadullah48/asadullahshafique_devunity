@@ -49,6 +49,8 @@ type TraceStep = {
   tool?: string;
   decision?: string;
   outcome: string;
+  operationAr?: string;
+  outcomeAr: string;
   /**
    * The file that implements this stage. This column is what makes the section
    * checkable rather than decorative.
@@ -64,6 +66,8 @@ const STEPS: readonly TraceStep[] = [
     operation: "POST /api/agent/chat",
     outcome:
       "A typed PortfolioContext is created for this run. It carries dependencies and the audit trail — never anything the model is expected to read.",
+    outcomeAr:
+      "يُنشأ كائن PortfolioContext محدد الأنواع لهذا التشغيل. يحمل التبعيات وسجل التدقيق، ولا يحمل أبداً ما يُفترض أن يقرأه النموذج.",
     source: "backend/main.py",
   },
   {
@@ -74,6 +78,9 @@ const STEPS: readonly TraceStep[] = [
     decision: "route = portfolio",
     outcome:
       "The constitutional input guardrail is attached to the orchestrator and screens the raw question. Its pattern layer needs no model at all; on this SDK version it runs alongside triage, and a tripwire ends the run as a refusal. Only the orchestrator routes; specialists hold no handoffs, so the graph stays a star and the run stays one hop.",
+    operationAr: "يختار المنسّق متخصصاً واحداً",
+    outcomeAr:
+      "حاجز المدخلات الدستوري مرتبط بالمنسّق ويفحص السؤال الخام. طبقة الأنماط فيه لا تحتاج إلى أي نموذج، وفي إصدار الـ SDK هذا تعمل بالتزامن مع الفرز، وأي مخالفة تُنهي التشغيل بالرفض. المنسّق وحده يوجّه، ولا يملك المتخصصون أي تحويلات، فيبقى المخطط نجمياً ويبقى التشغيل قفزة واحدة.",
     source: "backend/orchestration/orchestrator.py",
   },
   {
@@ -83,6 +90,9 @@ const STEPS: readonly TraceStep[] = [
     operation: "Portfolio Specialist selects a knowledge tool",
     outcome:
       "Instructions name each tool's trigger explicitly. Answering from memory is treated as a failure even when the answer would have been right — an unsourced answer cannot be audited.",
+    operationAr: "يختار متخصص المعرض أداة معرفة",
+    outcomeAr:
+      "تذكر التعليمات صراحةً متى تُستخدم كل أداة. وتُعدّ الإجابة من الذاكرة فشلاً حتى لو كانت صحيحة، فالإجابة بلا مصدر لا يمكن تدقيقها.",
     source: "backend/orchestration/specialists.py",
   },
   {
@@ -93,6 +103,9 @@ const STEPS: readonly TraceStep[] = [
     tool: "get_projects()",
     outcome:
       "The call is appended to context.tool_calls. This is the field the eval suite asserts against, which is how a fluent answer that skipped its tool gets caught.",
+    operationAr: "استدعاء الأداة المختارة",
+    outcomeAr:
+      "يُضاف الاستدعاء إلى context.tool_calls. وهذا هو الحقل الذي تتحقق منه مجموعة التقييم، وبه تُكشف الإجابة السلسة التي تجاوزت أداتها.",
     source: "backend/orchestration/specialists.py",
   },
   {
@@ -102,6 +115,9 @@ const STEPS: readonly TraceStep[] = [
     operation: "Tool returns structured facts",
     outcome:
       "Facts come from backend/knowledge/portfolio.json — one source, three renderers. The agent, the MCP server and the frontend all read the same file, so they cannot drift apart.",
+    operationAr: "تعيد الأداة حقائق منظّمة",
+    outcomeAr:
+      "تأتي الحقائق من backend/knowledge/portfolio.json: مصدر واحد وثلاث واجهات عرض. يقرأ الوكيل وخادم MCP والواجهة الأمامية الملف نفسه، فلا يمكن أن تتباعد.",
     source: "backend/knowledge/__init__.py",
   },
   {
@@ -111,6 +127,9 @@ const STEPS: readonly TraceStep[] = [
     operation: "Constitutional output guardrail",
     outcome:
       "Applied to the Portfolio Specialist specifically — the one agent emitting free prose about a real person, where a fabricated employer or client would do real damage. The other three return structured objects already constrained by their output_type.",
+    operationAr: "حاجز المخرجات الدستوري",
+    outcomeAr:
+      "يُطبَّق على متخصص المعرض تحديداً، فهو الوكيل الوحيد الذي يكتب نصاً حراً عن شخص حقيقي، حيث قد يسبّب اختلاق جهة عمل أو عميل ضرراً فعلياً. أما الثلاثة الآخرون فيعيدون كائنات منظّمة يقيّدها output_type.",
     source: "backend/constitution/",
   },
   {
@@ -121,6 +140,9 @@ const STEPS: readonly TraceStep[] = [
     decision: "pass -> answer | tripwire -> mode: refused",
     outcome:
       "A tripwire is a RESULT, not an error. It is re-raised rather than swallowed, because collapsing it to None would read as “drop a rung” and answer the refused request through the unguarded fallback path.",
+    operationAr: "إصدار الإجابة أو الرفض",
+    outcomeAr:
+      "المخالفة نتيجة وليست خطأ. يُعاد رفعها بدل ابتلاعها، لأن تحويلها إلى None يُفهم على أنه انتقال إلى المسار البديل، فيُجاب الطلب المرفوض عبر مسار بلا حواجز.",
     source: "backend/orchestration/orchestrator.py",
   },
   {
@@ -130,6 +152,9 @@ const STEPS: readonly TraceStep[] = [
     operation: "Return answer with provenance",
     outcome:
       "The response carries the route taken and the tools called alongside the prose, so the answer arrives with its own receipt.",
+    operationAr: "إعادة الإجابة مع مصدرها",
+    outcomeAr:
+      "يحمل الرد المسار المتّبع والأدوات المستدعاة إلى جانب النص، فتصل الإجابة ومعها إيصالها.",
     source: "backend/orchestration/orchestrator.py",
   },
   {
@@ -139,6 +164,8 @@ const STEPS: readonly TraceStep[] = [
     operation: "context.trace()",
     outcome:
       "Route and tool calls are replayable after the fact. This is what the deterministic eval layer reads — the layer that earns its keep, because a judge scoring only prose passes a confident, plausible, unsourced answer.",
+    outcomeAr:
+      "يمكن مراجعة المسار واستدعاءات الأدوات لاحقاً. وهذا ما تقرؤه طبقة التقييم الحتمية، وهي الطبقة الأهم، لأن حَكَماً يقيّم النص وحده يمرّر إجابة واثقة ومقنعة بلا مصدر.",
     source: "backend/orchestration/context.py",
   },
 ] as const;
@@ -150,20 +177,21 @@ function Field({ label, value }: { label: string; value: string }) {
       <dt className="font-mono text-eyebrow uppercase tracking-widest text-muted-foreground">
         {label}
       </dt>
-      <dd className="font-mono text-sm text-foreground/90">{value}</dd>
+      <dd className="font-mono text-sm text-foreground/90"><bdi>{value}</bdi></dd>
     </div>
   );
 }
 
 export default function AgentTrace() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const ar = locale === "ar";
 
   return (
     <section id="agent-trace" className="py-24">
       <div className="container mx-auto px-6">
         <Reveal className="mb-10 text-center">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/60">
-            {t("trace.eyebrow")}
+            <bdi>{t("trace.eyebrow")}</bdi>
           </div>
           <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
             {t("trace.title")}{" "}
@@ -191,7 +219,7 @@ export default function AgentTrace() {
         </Reveal>
 
         <Reveal step={2} className="mx-auto max-w-6xl">
-          <Tabs
+          <Tabs dir={ar ? "rtl" : "ltr"}
             defaultValue={STEPS[0].id}
             orientation="vertical"
             className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(200px,240px)_1fr]"
@@ -227,7 +255,7 @@ export default function AgentTrace() {
                   <Field label={t("trace.fieldState")} value={step.state} />
                   <Field
                     label={t("trace.fieldOperation")}
-                    value={step.operation}
+                    value={(ar && step.operationAr) || step.operation}
                   />
                   {step.tool && (
                     <Field label={t("trace.fieldTool")} value={step.tool} />
@@ -245,7 +273,7 @@ export default function AgentTrace() {
                     {t("trace.fieldOutcome")}
                   </p>
                   <p className="mt-2 text-pretty leading-relaxed text-muted-foreground">
-                    {step.outcome}
+                    {ar ? step.outcomeAr : step.outcome}
                   </p>
                 </div>
 
@@ -253,7 +281,7 @@ export default function AgentTrace() {
                   <span className="text-brand-soft">
                     {t("trace.fieldSource")}:{" "}
                   </span>
-                  {step.source}
+                  <bdi>{step.source}</bdi>
                 </p>
               </TabsContent>
             ))}

@@ -99,7 +99,7 @@ export default function AgentEngineering() {
       <div className="container mx-auto px-6">
         <Reveal className="mb-14 text-center">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/80">
-            {"// agent_engineering"}
+            <bdi>{"// agent_engineering"}</bdi>
           </div>
           <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
             {t("agentEngineering.title")}{" "}
@@ -179,7 +179,7 @@ export default function AgentEngineering() {
                   {t(`agentEngineering.${pillar.id}.callout`)}
                 </p>
 
-                <AgentMethodologyEvidence pillar={pillar.id} />
+                <AgentMethodologyEvidence pillar={pillar.id} ar={locale === "ar"} />
               </div>
 
               {/* Vocabulary */}

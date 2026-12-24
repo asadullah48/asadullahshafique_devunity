@@ -94,7 +94,7 @@ export default function AgentRuntime() {
       <div className="container mx-auto px-6">
         <Reveal className="mb-10 text-center">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/80">
-            {t("runtime.eyebrow")}
+            <bdi>{t("runtime.eyebrow")}</bdi>
           </div>
           <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
             {t("runtime.title")}{" "}
@@ -131,7 +131,7 @@ export default function AgentRuntime() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-brand-soft transition-colors hover:text-brand"
               >
-                {s.path}
+                <bdi>{s.path}</bdi>
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
             ))}

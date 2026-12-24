@@ -1692,8 +1692,8 @@ function ProjectCard({
               <div key={m.label}>
                 {/* tabular-nums so metric values line up column-to-column
                     instead of jittering with proportional digits. */}
-                <div className={`font-display font-bold text-sm tabular-nums ${tone.accent}`}>{m.value}</div>
-                <div className="text-muted-foreground text-xs mt-0.5">{m.label}</div>
+                <div className={`font-display font-bold text-sm tabular-nums ${tone.accent}`}><bdi>{m.value}</bdi></div>
+                <div className="text-muted-foreground text-xs mt-0.5"><bdi>{m.label}</bdi></div>
               </div>
             ))}
           </div>
@@ -1743,7 +1743,7 @@ function ProjectCard({
                 {project.tech.map((tech) => (
                   <li key={tech} className="flex items-center gap-2">
                     <span className="text-brand/50">›</span>
-                    <span className="text-muted-foreground">{tech.toLowerCase()}</span>
+                    <span className="text-muted-foreground"><bdi>{tech.toLowerCase()}</bdi></span>
                     <span className="ml-auto text-brand-soft">ok</span>
                   </li>
                 ))}
@@ -1756,7 +1756,7 @@ function ProjectCard({
             <div key="chips" className="flex flex-wrap gap-2">
               {project.tech.map((tech) => (
                 <span key={tech} className="px-2.5 py-1 bg-surface-3/60 border border-border text-muted-foreground text-xs rounded-md font-mono hover:border-brand/30 hover:text-brand-soft transition-colors">
-                  {tech}
+                  <bdi>{tech}</bdi>
                 </span>
               ))}
             </div>
@@ -1978,7 +1978,7 @@ export function ProjectsSection({ compact = false }: { compact?: boolean }) {
           className="text-center mb-14"
         >
           <div className="text-xs font-mono text-brand/60 uppercase tracking-widest mb-3">
-            {"// projects"}
+            <bdi>{"// projects"}</bdi>
           </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
             {t("projects.title")} <span className="text-brand">{t("projects.titleHighlight")}</span>
@@ -2115,7 +2115,7 @@ export function ProjectsSection({ compact = false }: { compact?: boolean }) {
                   {project.tagline}
                 </span>
                 <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {project.metrics?.[0]?.value} {project.metrics?.[0]?.label}
+                  <bdi>{project.metrics?.[0]?.value}</bdi> <bdi>{project.metrics?.[0]?.label}</bdi>
                 </span>
                 {project.demo && (
                   <a

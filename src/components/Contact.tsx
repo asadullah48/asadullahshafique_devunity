@@ -31,8 +31,16 @@ const ENGAGEMENTS = [
 
 const AFFILIATIONS = [{ id: "aff1" }, { id: "aff2" }] as const;
 
+// The API answers in English; /ar shows these by status instead.
+const AR_ERRORS: Record<number, string> = {
+  400: "تعذّر قبول الطلب. أدخل الاسم وبريداً إلكترونياً صالحاً ونوع الاستفسار ورسالة لا تتجاوز 5000 حرف.",
+  413: "الرسالة طويلة جداً. اختصرها ثم أعد الإرسال.",
+  429: "يرجى الانتظار 15 دقيقة قبل إرسال استفسار آخر.",
+  503: "تعذّر حفظ استفسارك الآن. حاول لاحقاً أو راسلني على \u2066asadullahshafique@hotmail.com\u2069.",
+};
+
 const Contact = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -66,7 +74,7 @@ const Contact = () => {
         setFormData({ name: "", email: "", company: "", enquiryType: "job", website: "", message: "" });
       } else {
         const data = await res.json();
-        setErrorMessage(data.error || t("contact.errorGeneric"));
+        setErrorMessage((locale === "ar" ? AR_ERRORS[res.status] : data.error) || t("contact.errorGeneric"));
         setStatus("error");
       }
     } catch {
