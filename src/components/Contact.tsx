@@ -213,7 +213,8 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">{t("contact.whatsappLabel")}</p>
-                <p className="text-sm text-foreground">+92 321 3771445</p>
+                {/* bdo, not dir alone: Arabic digits reorder their groups even inside LTR text. */}
+                <bdo dir="ltr" className="block text-sm text-foreground rtl:text-right">{t("contact.whatsappNumber")}</bdo>
                 <p className="text-xs text-muted-foreground mt-0.5">{t("contact.whatsappHint")}</p>
               </div>
             </a>
@@ -227,6 +228,7 @@ const Contact = () => {
                     href="https://github.com/asadullah48"
                     target="_blank"
                     rel="noopener noreferrer"
+                    dir="ltr"
                     className="text-brand hover:underline"
                   >
                     @asadullah48
@@ -244,7 +246,7 @@ const Contact = () => {
                   </a>
                 </p>
                 <p>
-                  WhatsApp:{" "}
+                  {t("contact.whatsappLabel")}:{" "}
                   <a
                     href="https://wa.me/923213771445"
                     target="_blank"
@@ -297,15 +299,15 @@ const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="contact-company" className="block text-sm text-muted-foreground mb-1.5">Company (optional)</label>
+                <label htmlFor="contact-company" className="block text-sm text-muted-foreground mb-1.5">{t("contact.companyLabel")}</label>
                 <input id="contact-company" name="company" autoComplete="organization" maxLength={200} value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className={inputClass} />
               </div>
               <div>
-                <label htmlFor="contact-type" className="block text-sm text-muted-foreground mb-1.5">Enquiry type</label>
+                <label htmlFor="contact-type" className="block text-sm text-muted-foreground mb-1.5">{t("contact.typeLabel")}</label>
                 <select id="contact-type" name="enquiryType" required value={formData.enquiryType} onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })} className={inputClass}>
-                  <option value="job">Job</option>
-                  <option value="freelance project">Freelance project</option>
-                  <option value="other">Other</option>
+                  <option value="job">{t("contact.typeJob")}</option>
+                  <option value="freelance project">{t("contact.typeFreelance")}</option>
+                  <option value="other">{t("contact.typeOther")}</option>
                 </select>
               </div>
               <div hidden aria-hidden="true">
@@ -354,7 +356,7 @@ const Contact = () => {
                   className="flex items-center gap-2 p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm"
                 >
                   <CheckCircle className="w-4 h-4 shrink-0" />
-                  Thank you. Your enquiry is saved. Your reference number is #{leadId}.
+                  <span>{t("contact.saved")} <bdi dir="ltr">#{leadId}</bdi>.</span>
                 </Reveal>
               )}
 
@@ -367,7 +369,7 @@ const Contact = () => {
                   {errorMessage}
                 </Reveal>
               )}
-              <p className="text-xs text-muted-foreground">I store your name, email and message only to reply to you. To have them deleted, email asadullahshafique@hotmail.com. Optional company and enquiry details are also stored; a temporary hashed visitor identifier limits spam. Your full IP address is not stored.</p>
+              <p className="text-xs text-muted-foreground">{t("contact.privacy")}</p>
             </form>
           </Reveal>
         </div>

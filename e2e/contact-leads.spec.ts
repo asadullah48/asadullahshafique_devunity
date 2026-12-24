@@ -28,3 +28,22 @@ test('synthetic rate limit error preserves the enquiry', async ({ page }) => {
   await expect(page.locator('#contact [role="alert"]')).toContainText('15 minutes');
   await expect(page.locator('#contact-message')).toHaveValue('Synthetic test enquiry.');
 });
+
+test('Arabic contact number reads left to right, in Arabic digits', async ({ page }) => {
+  await page.goto('/ar#contact');
+  const number = page.locator('#contact').getByText('+٩٢ ٣٢١ ٣٧٧١٤٤٥');
+  await number.scrollIntoViewIfNeeded();
+  // Painted position of every character: CSS direction alone does not prove the order.
+  const xs = await number.evaluate((el) => {
+    const node = el.firstChild as Text;
+    return [...node.data].map((_, i) => {
+      const range = document.createRange();
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      return range.getBoundingClientRect().left;
+    });
+  });
+  expect(xs).toEqual([...xs].sort((a, b) => a - b));
+  expect(new Set(xs).size).toBe(xs.length);
+  await expect(page.locator('#contact a[href="https://wa.me/923213771445"]').first()).toBeVisible();
+});
