@@ -216,7 +216,7 @@ const experience = [
     ],
   },
   {
-    role: "Production, Purchasing & Sales",
+    role: "Production & Purchasing",
     company: "Textile and garment sector",
     period: "2005 – 2016",
     location: "",
