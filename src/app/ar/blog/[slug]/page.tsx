@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Naskh_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import ArticleView from "@/components/ArticleView";
 import { getAdjacent, getArticle, getRelated, listArticleMeta, listSlugs } from "@/lib/content";
@@ -7,10 +7,11 @@ import { buildArticleJsonLd, buildArticleMetadata } from "@/lib/article-seo";
 
 // Long-form Arabic body text only (.article-prose:lang(ar) in globals.css);
 // headings and UI stay in Cairo. Declared here so no other page ships it.
-const naskh = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
+const naskh = localFont({
+  src: "../../../../fonts/noto-naskh-arabic.woff2",
+  weight: "400 700",
   variable: "--font-naskh",
-  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 // Only slugs that actually exist in content/ar are prerendered. An English

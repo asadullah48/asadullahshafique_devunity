@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Cairo, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LocaleProvider } from "@/context/LocaleContext";
@@ -12,16 +12,24 @@ import { BASE_URL, PERSON_ID } from "@/lib/seo";
 import { credentialJsonLd } from "@/lib/credentials";
 
 // Body/UI: Inter stays for small-size readability.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Font files live in src/fonts, not next/font/google: that fetches from Google
+// on every build, and a bad response failed two CI builds on 2026-12-24.
+// The const name becomes the CSS family name; globals.css relies on "inter".
+const inter = localFont({
+    src: "../fonts/inter-latin.woff2",
+    weight: "100 900",
+    variable: "--font-inter",
+});
 // Display: Space Grotesk carries the headlines. Pairing a display face with
 // Inter avoids the "Inter everywhere" flatness while adding zero risk.
-const spaceGrotesk = Space_Grotesk({
-    subsets: ["latin"],
-    weight: ["500", "600", "700"],
+const spaceGrotesk = localFont({
+    src: "../fonts/space-grotesk-latin.woff2",
+    weight: "500 700",
     variable: "--font-display",
 });
-const jetbrainsMono = JetBrains_Mono({
-    subsets: ["latin"],
+const jetbrainsMono = localFont({
+    src: "../fonts/jetbrains-mono-latin.woff2",
+    weight: "100 800",
     variable: "--font-mono",
 });
 // Arabic. Declared at the ROOT, not on /ar, because <Navbar />, ShortcutsDialog
@@ -36,10 +44,26 @@ const jetbrainsMono = JetBrains_Mono({
 //
 // Latin is in the subset so mixed strings ("OpenAI Agents SDK", "Kubernetes")
 // stay in one family instead of falling back mid-sentence.
-const cairo = Cairo({
-    subsets: ["arabic", "latin"],
-    variable: "--font-arabic",
-    display: "swap",
+//
+// Two files, joined as --font-arabic in globals.css with Arabic first. The
+// Arabic one has no Arial fallback, or Arial would take the Arabic letters.
+const cairoArabic = localFont({
+    src: "../fonts/cairo-arabic.woff2",
+    weight: "200 1000",
+    variable: "--font-cairo-arabic",
+    preload: false,
+    adjustFontFallback: false,
+    declarations: [
+        {
+            prop: "unicode-range",
+            value: "U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
+        },
+    ],
+});
+const cairoLatin = localFont({
+    src: "../fonts/cairo-latin.woff2",
+    weight: "200 1000",
+    variable: "--font-cairo-latin",
     preload: false,
 });
 
@@ -196,7 +220,7 @@ export default function RootLayout({
     return (
           <html lang="en" suppressHydrationWarning className="scroll-smooth">
                 <body
-                          className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${cairo.variable} font-sans antialiased`}
+                          className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${cairoArabic.variable} ${cairoLatin.variable} font-sans antialiased`}
                           suppressHydrationWarning
                         >
                         <ThemeProvider
