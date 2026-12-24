@@ -107,16 +107,16 @@ export function AgentEcosystem({ referenceCount }: { referenceCount: number }) {
   const specialty = locale === "ar" ? SPECIALTY_AR : SPECIALTY_EN;
 
   return (
-    /* mb-14 matches the rhythm the section headers set, so the gap below this
+    /* mb-14 is deliberately larger than the section header's mb-10, so the gap below this
        panel equals the gap above it. */
     <div className="mb-14">
       {/* Deliberately NO header block of its own. This renders inside
           <section id="projects">, directly beneath that section's
-          eyebrow/title/rule/subtitle — a second centered masthead put two
+          eyebrow/title/subtitle — a second full masthead put two
           identical header stacks fourteen pixels apart and restated the same
           claim twice over. The eyebrow now sits inside the panel as a
           left-aligned label: it keeps the section identity, and the asymmetry
-          against the centered header above is the point, not an accident.
+          against the plain header above is the point, not an accident.
 
           spotlight-border + ease-spring are the house card treatment
           (Projects.tsx:1327). The hover lift those cards carry is omitted on
