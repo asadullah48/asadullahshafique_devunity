@@ -196,7 +196,7 @@ export default function ConnectMcp() {
               rel="noopener noreferrer"
               className="inline-block font-mono text-brand hover:underline"
             >
-              backend/mcp_server.py ↗
+              <bdi>backend/mcp_server.py</bdi> ↗
             </Link>
           </div>
         </Reveal>

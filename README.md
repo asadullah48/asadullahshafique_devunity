@@ -64,7 +64,7 @@ already verified above): *Agentic Orchestration* and *Connectivity & Protocols*
 are the **Autonomy** layer (the triage star topology and the SDK→LangGraph→
 static fallback ladder decide and act without a human in the loop);
 *Reliability & Safety* is the **Resilience** layer (deterministic guardrails
-that trip before any model call, plus a dual-layer eval that catches an agent
+that need no model to trip, plus a dual-layer eval that catches an agent
 answering from memory instead of calling its tool); *Enterprise & Scale* is
 the **Adaptivity** layer (the same orchestration substrate re-deployed across
 FinAgent-Nexus, the Textile ERP, and Kubernetes autoscaling).

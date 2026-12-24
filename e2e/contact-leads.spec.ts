@@ -47,3 +47,35 @@ test('Arabic contact number reads left to right, in Arabic digits', async ({ pag
   expect(new Set(xs).size).toBe(xs.length);
   await expect(page.locator('#contact a[href="https://wa.me/923213771445"]').first()).toBeVisible();
 });
+
+test('Arabic form shows server errors in Arabic', async ({ page }) => {
+  await page.route('**/api/contact', route => route.fulfill({ status: 429, json: { error: 'Please wait 15 minutes before sending another enquiry.' } }));
+  await page.goto('/ar#contact');
+  await expect(page.locator('html')).toHaveAttribute('data-anchor-navigation-ready', 'true');
+  await page.locator('#contact-name').fill('Synthetic Visitor');
+  await page.locator('#contact-email').fill('synthetic@example.invalid');
+  await page.locator('#contact-message').fill('Synthetic test enquiry.');
+  await page.locator('#contact button[type="submit"]').click();
+  await expect(page.locator('#contact [role="alert"]')).toContainText('يرجى الانتظار 15 دقيقة');
+});
+
+test('Arabic pages translate the toolkit and keep Latin values unmirrored', async ({ page }) => {
+  await page.goto('/ar/how-i-build-agents');
+  await expect(page.locator('#agent-toolkit h2')).toHaveText('أدواتي لبناء الوكلاء');
+  await expect(page.locator('#agent-toolkit')).not.toContainText('source →');
+  for (const tab of await page.locator('#agent-trace [role="tab"]').all()) {
+    await tab.click();
+    await expect(page.locator('#agent-trace [role="tabpanel"][data-state="active"] p').nth(1)).toHaveText(/[\u0600-\u06ff]/);
+  }
+  await page.goto('/ar/projects');
+  const value = page.locator('bdi', { hasText: /^<2ms$/ }).first();
+  await value.scrollIntoViewIfNeeded();
+  // "<" must be painted left of "2"; mirrored text puts it on the right.
+  const [sign, digit] = await value.evaluate((el) => [0, 1].map((i) => {
+    const range = document.createRange();
+    range.setStart(el.firstChild!, i);
+    range.setEnd(el.firstChild!, i + 1);
+    return range.getBoundingClientRect().left;
+  }));
+  expect(sign).toBeLessThan(digit);
+});

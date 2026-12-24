@@ -1,3 +1,5 @@
+import { useLocale } from "@/context/LocaleContext";
+
 /**
  * HERO SYSTEM DIAGRAM — the agent execution topology, drawn to match the code.
  *
@@ -128,6 +130,7 @@ const EDGES: readonly string[] = [
 ];
 
 export default function HeroSystemDiagram() {
+  const ar = useLocale().locale === "ar";
   return (
     <figure className="w-full max-w-[340px]">
       <svg
@@ -214,9 +217,11 @@ export default function HeroSystemDiagram() {
       </svg>
 
       <figcaption className="mt-4 text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
-        Star topology — only the orchestrator routes.
+        {ar ? "بنية نجمية: المنسّق وحده يوجّه الطلبات." : "Star topology — only the orchestrator routes."}
         <br />
-        Tools and the output guard sit on the one specialist that writes prose.
+        {ar
+          ? "الأدوات وحارس المخرجات لدى المتخصص الوحيد الذي يكتب نصاً حراً."
+          : "Tools and the output guard sit on the one specialist that writes prose."}
       </figcaption>
     </figure>
   );
