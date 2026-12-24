@@ -30,14 +30,14 @@ export function ClaudeCredential() {
 
   return (
     <div id="certifications" className="scroll-mt-24">
-      <div className="mb-10 text-center">
-        <div dir="ltr" className="mb-3 font-mono text-xs uppercase tracking-widest text-brand/80">
-          {"// credentials"}
+      <div className="mb-10">
+        <div className="mb-3 font-mono text-xs uppercase tracking-widest text-brand/80">
+          <bdi>{"// credentials"}</bdi>
         </div>
-        <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
-          {t("credentials.title")} <span className="text-brand">{t("credentials.titleHighlight")}</span>
+        <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+          {t("credentials.title")} {t("credentials.titleHighlight")}
         </h2>
-        <p className="mx-auto max-w-2xl text-muted-foreground">
+        <p className="max-w-2xl text-muted-foreground">
           {t("credentials.subtitle")
             .replace("{count}", String(CREDENTIALS.length))
             .replace("{issuers}", issuers.join(ar ? " و " : " & "))}

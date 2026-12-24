@@ -130,7 +130,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between px-4 py-4">
         {/* Logo */}
-        <Link href={sectionHref("#home")} className="flex items-center space-x-2 group flex-shrink-0">
+        <Link href={sectionHref("#home")} className="flex items-center gap-2 group flex-shrink-0">
           <Code2 className="h-7 w-7 text-brand group-hover:rotate-12 transition-transform" />
           <span className="font-display text-base sm:text-lg font-bold text-foreground">
             Asadullah<span className="text-brand">.dev</span>
@@ -138,7 +138,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Nav — 5 primary links + a "More" dropdown for the rest */}
-        <div className="hidden lg:flex items-center space-x-5">
+        <div className="hidden lg:flex items-center gap-5">
           {primaryLinks.map((link) => (
             <Link
               key={link.href}
@@ -214,7 +214,7 @@ const Navbar = () => {
         </div>
 
         {/* Right side — one quiet outline (Resume) + one primary CTA */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-2">
           {/* Source is a first-class destination on a portfolio whose whole
               argument is "go and check". Icon-only and gated at `md`: the
               comment below records that a full-width label here pushed the

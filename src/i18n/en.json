@@ -55,10 +55,7 @@
     "resumeMissingHint": "Add resume.pdf to your /public folder & redeploy",
     "title": "Agentic AI System Engineer",
     "headline": "I engineer AI systems that move from reasoning to reliable execution.",
-    "positioning": "I turn operational problems into full-stack software, with agent tools, explicit controls, and checks that inspect what actually happened.",
     "supporting": "My work spans software built for my own CMT business, OpenAI Agents SDK and MCP integration, and offline evaluation of approval and retry failures.",
-    "ecosystemNote": "Start with the delivery evidence below: business workflows, working integrations, and recorded failure cases. Each project states its evidence and limits.",
-    "capabilities": "Agent Orchestration · MCP · A2A · Guardrails · Evaluation · Kubernetes",
     "sourceCta": "GitHub",
     "hireCta": "Hire me or book an audit"
   },
@@ -156,7 +153,7 @@
     },
     "open-source": {
       "label": "Open source",
-      "value": "reference repositories"
+      "value": "Public repos"
     },
     "claude": {
       "title": "Built with Claude",

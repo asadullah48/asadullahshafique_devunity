@@ -90,17 +90,17 @@ export default function AgentRuntime() {
   const { t } = useLocale();
 
   return (
-    <section id="agent-runtime" className="py-24">
+    <section id="agent-runtime" className="py-16 lg:py-20">
       <div className="container mx-auto px-6">
-        <Reveal className="mb-10 text-center">
+        <Reveal className="mx-auto mb-10 max-w-3xl">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/80">
             <bdi>{t("runtime.eyebrow")}</bdi>
           </div>
-          <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
             {t("runtime.title")}{" "}
-            <span className="text-brand">{t("runtime.titleHighlight")}</span>
+            {t("runtime.titleHighlight")}
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-muted-foreground">
             {t("runtime.subtitle")}
           </p>
         </Reveal>

@@ -62,7 +62,7 @@ export function HeroSection() {
       <div className="container relative z-raised flex flex-col items-center gap-10 px-6 pb-16 pt-28 lg:flex-row lg:gap-20">
         {/* ---------------------------------------------------------------
             COPY COLUMN — hierarchy reads top to bottom:
-            identity -> role -> thesis -> supporting -> capabilities -> action.
+            identity -> role -> thesis -> supporting -> action.
             --------------------------------------------------------------- */}
         {/* Below lg the column is a flex stack so the actions can sit right
             after the thesis: at 390x844 the buttons started at 932px, below
@@ -96,39 +96,12 @@ export function HeroSection() {
 
           {/* The thesis. Sized between the name and the body so the eye lands
               here second — this is the sentence the visitor should leave with. */}
-          <p className="mb-5 max-w-[24ch] text-balance text-2xl font-semibold leading-snug text-foreground lg:max-w-[26ch] lg:text-3xl">
+          <p className="mb-5 max-w-[24ch] text-balance text-2xl font-semibold leading-snug text-foreground lg:max-w-[22ch] lg:text-4xl">
             {t("hero.headline")}
           </p>
 
-          {/* Positioning line for regulated-workflow (UAE-facing) readers,
-              placed directly under the thesis. */}
-          <p className="order-1 mb-5 mt-10 max-w-[62ch] text-pretty font-medium leading-relaxed text-brand-soft lg:order-none lg:mt-0">
-            {t("hero.positioning")}
-          </p>
-
-          <p className="order-1 mb-8 max-w-[62ch] text-pretty leading-relaxed text-muted-foreground lg:order-none">
+          <p className="order-1 mb-8 mt-10 max-w-[58ch] text-pretty leading-relaxed text-muted-foreground lg:order-none lg:mb-10 lg:mt-0 lg:text-lg">
             {t("hero.supporting")}
-          </p>
-
-          {/* Names the "watch it operate" frame before the visitor scrolls,
-              without repeating the per-system pitch Projects.tsx and
-              ProofStrip already make with citations — this line points at
-              the mechanism (source-linked claims), not the systems. */}
-          <p className="order-1 mb-8 max-w-[62ch] text-pretty text-sm leading-relaxed text-muted-foreground/80 lg:order-none">
-            {t("hero.ecosystemNote")}
-          </p>
-
-          {/* Capability line. Every term is backed by something in the repo:
-              orchestration (backend/orchestration), MCP (a live FastMCP server
-              at /mcp/server), A2A (protobridge/protocols/a2a.py), guardrails
-              (backend/constitution), evaluation (evals/), Kubernetes (11
-              manifests in k8s/). "Memory" appeared in the brief's suggested
-              copy and is deliberately absent: no conversation or episodic
-              memory exists in this codebase, and claiming an agentic capability
-              the system does not have is the exact failure the rest of this
-              pass is correcting. */}
-          <p className="order-1 border-s-2 border-brand/30 ps-4 font-mono text-xs leading-relaxed text-muted-foreground/80 lg:order-none lg:mb-10">
-            {t("hero.capabilities")}
           </p>
 
           {/* One primary action (review feedback, 2026-10-02): the page's
@@ -180,7 +153,7 @@ export function HeroSection() {
             --------------------------------------------------------------- */}
         <Reveal
           step={1}
-          className="reveal-x flex flex-shrink-0 flex-col items-center gap-8"
+          className="reveal-x flex w-full max-w-[420px] flex-shrink-0 flex-col items-center gap-5"
         >
           {/* The portrait stays, at a fraction of its former size. Identity
               belongs on a personal site; six orbiting vendor logos do not. */}

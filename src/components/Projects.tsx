@@ -1944,11 +1944,11 @@ export function ProjectsSection({ compact = false }: { compact?: boolean }) {
 
   if (compact) {
     return (
-      <section id="projects" className="py-24 bg-background">
+      <section id="projects" className="py-16 lg:py-20 bg-background">
         <div className="container mx-auto px-6">
-          <Reveal className="mb-14 text-center">
-            <h2 className="mb-4 text-4xl font-bold text-foreground lg:text-5xl">
-              {t("projects.title")} <span className="text-brand">{t("projects.titleHighlight")}</span>
+          <Reveal className="mb-10">
+            <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              {t("projects.title")} {t("projects.titleHighlight")}
             </h2>
           </Reveal>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

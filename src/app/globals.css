@@ -441,6 +441,18 @@
 }
 
 /* Scanline sweep across a panel — "reading/indexing" cue. */
+/* Hero diagram: four routes share a 16s cycle, 4s each, so one dot shows at a
+   time. Hidden by default, so reduced motion leaves a static diagram. */
+@keyframes route-signal {
+    0%   { offset-distance: 0%; opacity: 1; }
+    23%  { offset-distance: 100%; opacity: 1; }
+    25%, 100% { offset-distance: 100%; opacity: 0; }
+}
+.route-signal { opacity: 0; offset-rotate: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+    .route-signal { animation: route-signal 16s linear infinite; }
+}
+
 @keyframes scan-sweep {
     0%   { transform: translateY(-100%); opacity: 0; }
     12%  { opacity: 1; }

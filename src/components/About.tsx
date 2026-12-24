@@ -93,23 +93,22 @@ const About = () => {
   }));
 
   return (
-    <section id="about" className="py-24 relative">
-      <div className="container mx-auto px-4">
+    <section id="about" className="py-16 lg:py-20 relative">
+      <div className="container mx-auto px-6">
         <Reveal
-          className="text-center mb-16"
+          className="mb-10"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            {t("about.title")} <span className="text-brand">{t("about.titleHighlight")}</span>
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+            {t("about.title")} {t("about.titleHighlight")}
           </h2>
-          <div className="w-20 h-1 bg-brand mx-auto rounded-full mb-6" />
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+          <p className="text-muted-foreground max-w-2xl text-lg">
             {t("about.subtitle")}
           </p>
         </Reveal>
 
         {/* The "why" — in Asadullah's own words (2026-10-02). Keep it his:
             edit the wording only with him, not for style. */}
-        <Reveal step={1} className="max-w-3xl mx-auto mb-12">
+        <Reveal step={1} className="max-w-3xl mb-12">
           <figure className="rounded-xl border border-brand/30 bg-surface-1/50 p-6 md:p-8 border-s-4 border-s-brand">
             <figcaption className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand">
               {t("about.whyLabel")}
