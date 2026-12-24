@@ -63,6 +63,12 @@ const buffer = await page.pdf({
 
 await browser.close();
 
+// Checked before writing, so a layout regression never replaces a good PDF.
+const pages = (buffer.toString("latin1").match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+if (pages !== 3) {
+  throw new Error(`${OUT} would be ${pages} pages, expected 3. Check the print block in globals.css.`);
+}
+
 writeFileSync(OUT, buffer);
 const { size } = statSync(OUT);
 const kb = (size / 1024).toFixed(0);
@@ -80,4 +86,4 @@ if (size > MAX_BYTES) {
   );
 }
 
-console.log(`${OUT} regenerated from ${URL} — ${kb} KB`);
+console.log(`${OUT} regenerated from ${URL} — ${pages} pages, ${kb} KB`);

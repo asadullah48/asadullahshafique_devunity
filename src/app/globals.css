@@ -961,6 +961,14 @@
         break-inside: avoid;
     }
 
+    /* The resume PDF prints at scale 0.7, so 10-12px text would land at 5-6pt.
+       13.5px is about 7pt on paper. */
+    .text-xs,
+    [class*="text-[10px]"],
+    [class*="text-[11px]"] {
+        font-size: 13.5px !important;
+    }
+
     /* Elevation shadows rasterise into heavy grey bands on paper. */
     [data-print="keep"],
     [data-print="keep"] * {

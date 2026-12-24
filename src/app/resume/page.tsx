@@ -586,7 +586,6 @@ export default function ResumePage() {
           </div>
         </div>
 
-        <div className="print:break-before-page">
         <Section title="Hackathons" icon={<Trophy className="w-5 h-5" />}>
           {/* A ladder, not six competitive wins: say builds, never wins. */}
           <p className="text-sm text-muted-foreground mb-3">
@@ -606,7 +605,6 @@ export default function ResumePage() {
             ))}
           </ul>
         </Section>
-        </div>
 
         <Section title="Education" icon={<GraduationCap className="w-5 h-5" />}>
           <div className="space-y-0">
