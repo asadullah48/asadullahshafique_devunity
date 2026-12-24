@@ -2,25 +2,16 @@ import type { Metadata } from "next";
 import { ClaudeCredential } from "@/components/ClaudeCredential";
 import Hero from "@/components/Hero";
 import ProofStrip from "@/components/ProofStrip";
-import AudiencePaths from "@/components/AudiencePaths";
+import GuardrailChallenge from "@/components/GuardrailChallenge";
 import DeliveryEvidence from "@/components/DeliveryEvidence";
 import FlagshipCaseStudies from "@/components/FlagshipCaseStudies";
 import About from "@/components/About";
 import Services from "@/components/Services";
 import AgentEngineering from "@/components/AgentEngineering";
-import AgentToolkit from "@/components/AgentToolkit";
-import AgentTrace from "@/components/AgentTrace";
-import EngineeringEvidence from "@/components/EngineeringEvidence";
 import AgentRuntime from "@/components/AgentRuntime";
-import ConnectMcp from "@/components/ConnectMcp";
-import PerformanceMarketing from "@/components/PerformanceMarketing";
 import Projects from "@/components/Projects";
-import Hackathons from "@/components/Hackathons";
-import portfolio from "../../backend/knowledge/portfolio.json";
 import Blog, { type PostSummary } from "@/components/Blog";
 import { listArticleMeta, type ArticleMeta } from "@/lib/content";
-import OpenSourceSection from "@/components/OpenSource";
-import Discord from "@/components/Discord";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWidgets from "@/components/FloatingWidgets";
@@ -69,50 +60,28 @@ export default function Home() {
                 aria-hidden="true"
             />
 
-            {/* Restructured 2026-10-02 from external review feedback: one
-                argument, told once. Seven sections that restated the
-                methodology or listed self-reported skills left the homepage
-                (TechMarquee, Skills, ForwardDeployed, ExpertiseGrid, Roadmap,
-                Industries, GrowthSkills). Their components remain in
-                src/components; restoring one is a one-line change here. */}
+            {/* Shortened 2026-12-24: 21 sections became 13. The deep agent sections
+                live on /how-i-build-agents, the full project list and hackathons
+                on /projects, and track 3 on /marketing. AudiencePaths, OpenSource
+                and Discord left the page; their components remain in
+                src/components. Old #hash links forward: see AnchorSettle.tsx. */}
             <Hero />
-            {/* The credibility layer, immediately after the hero. Every cell
-                links to the artefact that verifies it — see src/lib/evidence.ts. */}
+            {/* Every cell links to the artefact that verifies it: src/lib/evidence.ts. */}
             <ProofStrip />
-            <AudiencePaths />
-            <DeliveryEvidence />
-            {/* The strongest agentic-AI evidence; the hero's secondary button
-                and the AI-developer audience path both land here. */}
+            {/* Proof the visitor operates: the backend's own rules, in the browser. */}
+            <GuardrailChallenge />
             <FlagshipCaseStudies />
-            {/* The offer: three labelled tracks and the three agent-engineering
-                engagements (#engagements), which the hero's primary button
-                targets. */}
+            <DeliveryEvidence />
+            {/* Holds #engagements, the hero's primary button target. */}
             <Services />
-            {/* Philosophy -> trace -> evidence -> live system, read as one
-                block. The order is the argument: HOW agents are built, what one
-                run does (AgentTrace, labelled illustrative), the disciplines
-                that make it trustworthy, then the real system running — the
-                contrast between illustrative and measured is deliberate. */}
             <AgentEngineering />
-            <AgentToolkit />
-            <AgentTrace />
-            <EngineeringEvidence />
             <AgentRuntime />
-            {/* Same endpoint and data file as the runtime panels above. */}
-            <ConnectMcp />
-            <Projects />
+            <Projects compact />
             <About />
             <section aria-label="Completed courses and certificates" className="container mx-auto px-6 py-10">
                 <ClaudeCredential />
             </section>
-            {/* Tier + status from the canonical record the MCP tool also serves. */}
-            <Hackathons results={portfolio.hackathons.results} />
-            {/* Track 3. Self-reported craft, shown as method: no client
-                outcomes are published until one is on record. */}
-            <PerformanceMarketing />
             <Blog posts={posts} />
-            <OpenSourceSection />
-            <Discord />
             <Contact />
             <Footer />
             <FloatingWidgets />

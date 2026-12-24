@@ -160,7 +160,7 @@ export default function PerformanceMarketing() {
         <Reveal className="max-w-6xl mx-auto mt-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">{t("marketing.proofLead")}</p>
           <div className="flex flex-wrap gap-4">
-            <Link href="#contact" className="text-brand text-sm font-medium hover:underline">
+            <Link href={locale === "ar" ? "/ar#contact" : "/#contact"} className="text-brand text-sm font-medium hover:underline">
               {t("marketing.proofContact")}
             </Link>
           </div>

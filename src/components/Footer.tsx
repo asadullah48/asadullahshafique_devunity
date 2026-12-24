@@ -15,8 +15,8 @@ const Footer = () => {
     { nameKey: "nav.about",      href: `${home}#about`       },
     { nameKey: "nav.services",   href: `${home}#services`    },
     { nameKey: "nav.projects",   href: `${home}#projects`    },
-    { nameKey: "nav.hackathons", href: `${home}#hackathons`  },
-    { nameKey: "nav.openSource", href: `${home}#open-source` },
+    { nameKey: "nav.hackathons", href: `${locale === "ar" ? "/ar" : ""}/projects#hackathons` },
+    { nameKey: "nav.howIBuild",  href: `${locale === "ar" ? "/ar" : ""}/how-i-build-agents` },
   ];
 
   return (

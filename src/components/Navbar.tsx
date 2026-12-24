@@ -30,19 +30,21 @@ const Navbar = () => {
   const sectionHref = (hash: string) => !hash.startsWith("#") ? hash : pathname === homePath ? hash : `${homePath}${hash}`;
 
   // Order mirrors the page's section flow (AI-engineering proof first).
-  const navLinks = useMemo(() => [
+  const navLinks = useMemo(() => {
+    const p = locale === "ar" ? "/ar" : "";
+    return [
     { key: "about",        name: t("nav.about"),        href: "#about"        },
     { key: "certifications", name: t("nav.certifications"), href: "#certifications" },
     { key: "agentEng",     name: t("nav.agentEng"),     href: "#agent-engineering" },
-    { key: "howIBuild", name: t("nav.howIBuild"), href: "/how-i-build-agents" },
+    { key: "howIBuild", name: t("nav.howIBuild"), href: `${p}/how-i-build-agents` },
     { key: "projects",     name: t("nav.projects"),     href: "#projects"     },
-    { key: "hackathons",   name: t("nav.hackathons"),   href: "#hackathons"   },
+    { key: "hackathons",   name: t("nav.hackathons"),   href: `${p}/projects#hackathons` },
     { key: "services",     name: t("nav.services"),     href: "#services"     },
-    { key: "marketing",    name: t("nav.marketing"),    href: "#marketing"    },
+    { key: "marketing",    name: t("nav.marketing"),    href: `${p}/marketing` },
     { key: "blog",         name: t("nav.blog"),         href: "#blog"         },
-    { key: "openSource",   name: t("nav.openSource"),   href: "#open-source"  },
     { key: "contact",      name: t("nav.contact"),      href: "#contact"      },
-  ], [t]);
+    ];
+  }, [t, locale]);
 
   const primaryLinks = useMemo(
     () => navLinks.filter((l) => (PRIMARY_KEYS as readonly string[]).includes(l.key)),

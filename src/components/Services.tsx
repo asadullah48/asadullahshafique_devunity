@@ -10,7 +10,7 @@ import { Reveal } from "@/components/Reveal";
 import { useLocale } from "@/context/LocaleContext";
 
 const Services = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   // Agentic AI leads: it is the primary positioning, and the other two are
   // where that engineering is applied (an industry SaaS) or sold alongside it
@@ -25,7 +25,7 @@ const Services = () => {
       // One outcome line per service, matching the proof density of the
       // project cards. Every figure is backed: s2 by the live /mcp/server tool
       // count and the constitution's verified offline block, s3 by the module
-      // list in s3Desc, s1 by the twelve disciplines in #marketing. Do not add a metric
+      // list in s3Desc, s1 by the twelve disciplines on /marketing. Do not add a metric
       // here that nothing can demonstrate.
       metric: t("services.s2Metric"),
       cta: t("services.s2CTA"),
@@ -50,7 +50,7 @@ const Services = () => {
       description: t("services.s1Desc"),
       metric: t("services.s1Metric"),
       cta: t("services.s1CTA"),
-      ctaHref: "#marketing",
+      ctaHref: locale === "ar" ? "/ar/marketing" : "/marketing",
     },
   ];
 

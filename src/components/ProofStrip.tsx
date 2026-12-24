@@ -44,7 +44,7 @@ import { useLocale } from "@/context/LocaleContext";
 // README marks the agent line NOT VERIFIED (not yet run end-to-end).
 const GH = "https://github.com/asadullah48";
 const CLAUDE_EVIDENCE = [
-  { key: "mcp", href: "#connect-mcp" },
+  { key: "mcp", href: "/how-i-build-agents#connect-mcp" },
   { key: "rehearsal", href: `${GH}/agent-rehearsal/blob/main/evidence/live-eval-2026-10-20.json` },
   { key: "finagent", href: `${GH}/finagent-nexus/blob/main/src/finagent_nexus/llm.py` },
   { key: "certloop", href: `${GH}/weekly-certification-loop/blob/main/loop/heartbeat.ps1` },
@@ -55,7 +55,7 @@ const ACADEMY_BADGES = CREDENTIALS.filter((c) =>
 ).length;
 
 export default function ProofStrip() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   return (
     <section
@@ -122,7 +122,7 @@ export default function ProofStrip() {
           {CLAUDE_EVIDENCE.map(({ key, href }) => (
             <a
               key={key}
-              href={href}
+              href={href.startsWith("/") && locale === "ar" ? `/ar${href}` : href}
               {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="underline decoration-border underline-offset-4 transition-colors hover:text-brand-soft focus-visible:text-brand-soft"
             >

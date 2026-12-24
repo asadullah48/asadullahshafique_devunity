@@ -306,7 +306,7 @@ export default function BlogIndexPage() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="soft">
-                <Link href="/#evidence">See the engineering evidence</Link>
+                <Link href="/how-i-build-agents#evidence">See the engineering evidence</Link>
               </Button>
               <Button asChild variant="outline">
                 <Link href="/#contact">Discuss a project</Link>

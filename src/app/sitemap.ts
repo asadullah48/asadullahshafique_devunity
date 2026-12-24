@@ -83,7 +83,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    { url: `${BASE_URL}/how-i-build-agents`, lastModified: new Date("2026-11-06"), changeFrequency: "monthly", priority: 0.8 },
+    ...["/how-i-build-agents", "/projects", "/marketing"].flatMap((path) =>
+      ["", "/ar"].map((prefix) => ({
+        url: `${BASE_URL}${prefix}${path}`,
+        lastModified: new Date("2026-12-24"),
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+        alternates: {
+          languages: { en: `${BASE_URL}${path}`, ar: `${BASE_URL}/ar${path}`, "x-default": `${BASE_URL}${path}` },
+        },
+      }))
+    ),
     ...systems,
     ...articles,
     {

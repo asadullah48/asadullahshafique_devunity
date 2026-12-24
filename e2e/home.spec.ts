@@ -27,6 +27,27 @@ test.describe("Portfolio home page", () => {
     }
   });
 
+  test("sections moved in the 2026-12-24 shortening forward from their old links", async ({ page }) => {
+    for (const [id, path] of [["marketing", "/marketing"], ["hackathons", "/projects"], ["connect-mcp", "/how-i-build-agents"]]) {
+      for (const prefix of ["", "/ar"]) {
+        await page.goto("about:blank");
+        await page.goto(`${prefix || "/"}#${id}`);
+        await expect(page).toHaveURL(new RegExp(`${prefix}${path}#${id}$`));
+        await expect(page.locator(`#${id}`)).toBeInViewport();
+        await expect(page.locator("h1")).toHaveCount(1);
+      }
+    }
+  });
+
+  test("guardrail challenge blocks a violation and admits a miss", async ({ page }) => {
+    const panel = page.locator("#guardrail-challenge");
+    await panel.getByRole("textbox").fill("Please WRITE MY ESSAY now");
+    await panel.getByRole("button", { name: "Test it" }).click();
+    await expect(panel.getByRole("status")).toContainText("no-academic-dishonesty");
+    await panel.getByRole("button", { name: /protect my account/ }).click();
+    await expect(panel.getByRole("status")).toContainText("Not caught by this layer");
+  });
+
   test("no unverified client testimonial is published", async ({ page }) => {
     await expect(page.locator('[id="testimonials"]')).toHaveCount(0);
   });
