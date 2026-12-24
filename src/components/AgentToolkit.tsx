@@ -38,7 +38,7 @@ export default function AgentToolkit() {
   return (
     <section id="agent-toolkit" aria-labelledby="agent-toolkit-title" className="container mx-auto scroll-mt-24 px-6 py-16">
       <p className="mb-3 font-mono text-xs uppercase tracking-widest text-brand">{ar ? "أدوات مع دليل من الشيفرة" : "Tools with source evidence"}</p>
-      <h2 id="agent-toolkit-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">{ar ? "أدواتي لبناء الوكلاء" : "My agent toolkit"}</h2>
+      <h2 id="agent-toolkit-title" className="font-display text-3xl font-bold text-foreground lg:text-4xl">{ar ? "أدواتي لبناء الوكلاء" : "My agent toolkit"}</h2>
       <p className="mt-4 max-w-3xl text-muted-foreground">
         {ar
           ? "هذه أدوات أستخدمها في خادم هذا المعرض. يعرض كل رابط شيفرة التنفيذ."

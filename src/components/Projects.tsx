@@ -1971,20 +1971,19 @@ export function ProjectsSection({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <section id="projects" className="py-24 bg-background">
+    <section id="projects" className="py-16 lg:py-20 bg-background">
       <div className="container mx-auto px-6">
 
         <Reveal
-          className="text-center mb-14"
+          className="mb-10"
         >
           <div className="text-xs font-mono text-brand/60 uppercase tracking-widest mb-3">
             <bdi>{"// projects"}</bdi>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            {t("projects.title")} <span className="text-brand">{t("projects.titleHighlight")}</span>
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+            {t("projects.title")} {t("projects.titleHighlight")}
           </h2>
-          <div className="w-16 h-0.5 bg-brand mx-auto mb-5" />
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl">
             {t("projects.subtitle")}
           </p>
         </Reveal>
