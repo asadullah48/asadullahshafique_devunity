@@ -216,6 +216,16 @@ const experience = [
     ],
   },
   {
+    role: "Production, Purchasing & Sales",
+    company: "Textile and garment sector",
+    period: "2005 – 2016",
+    location: "",
+    bullets: [
+      "Purchased yarn and followed fabric through knitting, dyeing and finishing, with a focus on quality",
+      "Followed orders through cutting, stitching, packing and loading",
+    ],
+  },
+  {
     role: "Country Manager / Buying Agent",
     company: "Steven Berry",
     period: "2003 – 2005",
@@ -472,7 +482,7 @@ export default function ResumePage() {
                       </div>
                       <div className="text-sm text-muted-foreground flex-shrink-0 sm:text-right">
                         <p>{job.period}</p>
-                        <p>{job.location}</p>
+                        {job.location && <p>{job.location}</p>}
                       </div>
                     </div>
                     <ul className="space-y-1.5">

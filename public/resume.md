@@ -80,6 +80,9 @@ Distinct domains (legacy-code transpilation, zero-trust MCP security, DAG workfl
 ### Marketing Manager — JK Embroidery, Karachi · 2016 – 2020
 - Directed marketing and production planning; led 30–35 staff and rebuilt staff and machine scheduling to clear bottlenecks under peak order flow.
 
+### Production, Purchasing & Sales — Textile and garment sector · 2005 – 2016
+- Worked from yarn to finished garments: yarn purchasing, knitting, dyeing, finishing and fabric quality, then cutting, stitching, packing and loading.
+
 ### Country Manager / Buying Agent — Steven Berry (international) · 2003 – 2005
 - Coordinated international garment and textile shipments end to end; ran pre-production, in-line and final inspections to international quality standards.
 
