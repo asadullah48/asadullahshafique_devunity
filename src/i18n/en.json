@@ -62,6 +62,26 @@
     "sourceCta": "GitHub",
     "hireCta": "Hire me or book an audit"
   },
+  "pages": {
+    "projects": "Projects",
+    "marketing": "Performance marketing",
+    "howIBuild": "How I build agents"
+  },
+  "challenge": {
+    "title": "Try to break",
+    "titleHighlight": "my guardrail",
+    "subtitle": "The chat agent on my backend checks messages against written rules. Test the same rules here: this part needs no AI model.",
+    "label": "Message to test",
+    "placeholder": "Type something the agent should refuse",
+    "run": "Test it",
+    "examples": "Or try one of these:",
+    "blocked": "Blocked, no AI model needed",
+    "passed": "Not caught by this layer",
+    "passedDesc": "This layer is narrow on purpose, so it does not block honest questions. On the backend, a second check by an AI model looks for what these rules miss.",
+    "note": "Runs in your browser. Nothing you type is sent or stored.",
+    "source": "Read the rules",
+    "report": "Found a gap? Tell me"
+  },
   "runtime": {
     "eyebrow": "// agent_runtime",
     "title": "Agent",
@@ -369,6 +389,7 @@
     "tierFlagship": "Flagship systems",
     "tierFlagshipDesc": "Four systems that carry the argument: orchestration, protocol interoperability, deterministic governance, and the site you are reading. Each one runs on real data and each links to its source.",
     "discordCta": "See how these get built — join #agentic-ai on Discord →",
+    "seeAll": "See all projects",
     "tierEngineering": "Engineering projects",
     "tierEngineeringDesc": "Platforms, products and engineering tools. Each project states its evidence and limits.",
     "tierReference": "Reference implementations",

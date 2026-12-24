@@ -2,6 +2,16 @@
 
 import { useEffect } from "react";
 
+/** Homepage sections that moved on 2026-12-24. Old shared links must still land. */
+const MOVED: Record<string, string> = {
+  "#agent-toolkit": "/how-i-build-agents",
+  "#agent-trace": "/how-i-build-agents",
+  "#evidence": "/how-i-build-agents",
+  "#connect-mcp": "/how-i-build-agents",
+  "#hackathons": "/projects",
+  "#marketing": "/marketing",
+};
+
 /** Resolve skipped section layouts before navigating to a nested anchor.
  * Placeholder heights are useful on first load, but must not move a requested
  * destination after it has been scrolled into view. Keep sections laid out
@@ -24,7 +34,13 @@ function navigateToAnchor(hash: string) {
 
 export default function AnchorSettle() {
   useEffect(() => {
-    const fromHash = () => navigateToAnchor(window.location.hash);
+    const fromHash = () => {
+      const { hash, pathname } = window.location;
+      if (navigateToAnchor(hash) || !MOVED[hash]) return;
+      if (pathname === "/" || pathname === "/ar") {
+        window.location.replace(`${pathname === "/ar" ? "/ar" : ""}${MOVED[hash]}${hash}`);
+      }
+    };
     const onClick = (event: MouseEvent) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');

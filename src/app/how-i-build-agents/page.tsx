@@ -1,27 +1,15 @@
-import type { Metadata } from "next";
 import { AgentMethodologyEvidence, METHODOLOGY_TITLES } from "@/components/AgentMethodologyEvidence";
-import { OG_IMAGE } from "@/lib/article-seo";
-import { BASE_URL } from "@/lib/seo";
+import AgentDepth from "@/components/AgentDepth";
+import { bilingualMetadata } from "@/lib/page-metadata";
 
 const TITLE = "How I Build Agents | Asadullah Shafique";
 const DESCRIPTION = "Harness, loop, and graph: controls, tests, and routing in my synthetic-data reference projects.";
 
-// Own openGraph, or the root layout's (homepage url + title) is inherited.
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/how-i-build-agents" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "article",
-    url: `${BASE_URL}/how-i-build-agents`,
-    images: [OG_IMAGE],
-  },
-};
+export const metadata = bilingualMetadata("en", "/how-i-build-agents", TITLE, DESCRIPTION);
 
 export default function HowIBuildAgentsPage() {
   return (
+    <>
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-32 sm:px-6">
       <header className="mb-12">
         <p className="font-mono text-sm text-brand">Harness → Loop → Graph</p>
@@ -64,5 +52,7 @@ export default function HowIBuildAgentsPage() {
         </section>
       </div>
     </div>
+    <AgentDepth />
+    </>
   );
 }

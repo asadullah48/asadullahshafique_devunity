@@ -36,9 +36,9 @@ stated as sector focus and target markets, not as completed client engagements.
 - [About](https://asadullahshafique-devunity.vercel.app/#about): background, ventures, methodology
 - [Services & engagements](https://asadullahshafique-devunity.vercel.app/#engagements): three agent-engineering engagements with deliverables, plus the Texcot software and growth-marketing tracks
 - [Agent Engineering](https://asadullahshafique-devunity.vercel.app/#agent-engineering): the harness × loop × graph framework
-- [Engineering evidence](https://asadullahshafique-devunity.vercel.app/#evidence): the disciplines that make an agent run trustworthy, each with its source path
-- [Projects](https://asadullahshafique-devunity.vercel.app/#projects): production work including Bazaar and the Textile ERP Platform
-- [Hackathons](https://asadullahshafique-devunity.vercel.app/#hackathons): Bronze → Silver → Silver → Gold → Platinum → Agent Factory
+- [Engineering evidence](https://asadullahshafique-devunity.vercel.app/how-i-build-agents#evidence): the disciplines that make an agent run trustworthy, each with its source path
+- [Projects](https://asadullahshafique-devunity.vercel.app/projects): production work including Bazaar and the Textile ERP Platform
+- [Hackathons](https://asadullahshafique-devunity.vercel.app/projects#hackathons): Bronze → Silver → Silver → Gold → Platinum → Agent Factory
 - [Contact](https://asadullahshafique-devunity.vercel.app/#contact): contact form (Discord-webhook backed)
 
 ## How I build agents

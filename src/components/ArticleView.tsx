@@ -322,7 +322,7 @@ export function ArticleView({ article, related, newer, older }: Props) {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{L.authorBio}</p>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Button asChild variant="soft" size="sm">
-                      <Link href={homeAnchor("evidence")}>{L.ctaEvidence}</Link>
+                      <Link href={locale === "ar" ? "/ar/how-i-build-agents#evidence" : "/how-i-build-agents#evidence"}>{L.ctaEvidence}</Link>
                     </Button>
                     <Button asChild variant="outline" size="sm">
                       <Link href={homeAnchor("contact")}>{L.ctaContact}</Link>

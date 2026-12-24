@@ -92,7 +92,7 @@ const STACK: readonly string[] = [
 ] as const;
 
 export default function AgentEngineering() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   return (
     <section id="agent-engineering" className="py-24">
@@ -112,7 +112,7 @@ export default function AgentEngineering() {
           </p>
           <p className="mt-3 text-sm text-muted-foreground">{t("agentEngineering.synthetic")}</p>
           <Link
-            href="/how-i-build-agents"
+            href={locale === "ar" ? "/ar/how-i-build-agents" : "/how-i-build-agents"}
             className="mt-4 inline-block text-sm font-medium text-brand underline underline-offset-4"
           >
             {t("agentEngineering.readHowIBuild")}
@@ -196,58 +196,67 @@ export default function AgentEngineering() {
             </Reveal>
           ))}
         </div>
-
-        {/* ------------------------------------------------------------------
-            THE STACK. The section's closing move, and the reason it is a
-            signature rather than three cards: it places the MODEL at the
-            bottom and names the seven engineered layers above it.
-
-            Deliberately typographic. The brief that asked for this also said
-            "do NOT add more gradients, particles, glassmorphism, cards" — so
-            this is an ordered list, a hairline and a sentence.
-            ------------------------------------------------------------------ */}
-        <Reveal step={5} className="mx-auto mt-20 max-w-4xl">
-          <p className="mb-5 text-center font-mono text-eyebrow uppercase tracking-widest text-brand/60">
-            {t("agentEngineering.stackLabel")}
-          </p>
-
-          <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
-            {STACK.map((layer, i) => (
-              <li key={layer} className="flex items-center gap-2">
-                <span
-                  className={`rounded border px-2.5 py-1 font-mono text-[11px] tracking-wide ${
-                    // The model is the one layer that is NOT engineered here,
-                    // so it is the one layer painted as neutral. Everything
-                    // above it carries the brand edge, because everything above
-                    // it is the work.
-                    i === 0
-                      ? "border-border bg-surface-1 text-muted-foreground"
-                      : "border-brand/25 bg-brand/[0.06] text-brand-soft"
-                  }`}
-                >
-                  {layer}
-                </span>
-                {i < STACK.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-xs text-muted-foreground"
-                  >
-                    →
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-
-          <p className="mx-auto mt-10 max-w-2xl text-balance border-t border-brand/25 pt-8 text-center font-display text-xl font-semibold leading-snug text-foreground sm:text-2xl">
-            {t("agentEngineering.closing")}
-          </p>
-
-          <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
-            {t("agentEngineering.footer")}
-          </p>
-        </Reveal>
       </div>
+    </section>
+  );
+}
+
+/** The seven layers above the model. Rendered on /how-i-build-agents, not the homepage. */
+export function AgentStack() {
+  const { t } = useLocale();
+
+  return (
+    <section className="container mx-auto px-6 pb-16">
+      {/* ------------------------------------------------------------------
+          THE STACK. The section's closing move, and the reason it is a
+          signature rather than three cards: it places the MODEL at the
+          bottom and names the seven engineered layers above it.
+
+          Deliberately typographic. The brief that asked for this also said
+          "do NOT add more gradients, particles, glassmorphism, cards" — so
+          this is an ordered list, a hairline and a sentence.
+          ------------------------------------------------------------------ */}
+      <Reveal step={5} className="mx-auto mt-20 max-w-4xl">
+        <p className="mb-5 text-center font-mono text-eyebrow uppercase tracking-widest text-brand/60">
+          {t("agentEngineering.stackLabel")}
+        </p>
+
+        <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
+          {STACK.map((layer, i) => (
+            <li key={layer} className="flex items-center gap-2">
+              <span
+                className={`rounded border px-2.5 py-1 font-mono text-[11px] tracking-wide ${
+                  // The model is the one layer that is NOT engineered here,
+                  // so it is the one layer painted as neutral. Everything
+                  // above it carries the brand edge, because everything above
+                  // it is the work.
+                  i === 0
+                    ? "border-border bg-surface-1 text-muted-foreground"
+                    : "border-brand/25 bg-brand/[0.06] text-brand-soft"
+                }`}
+              >
+                {layer}
+              </span>
+              {i < STACK.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-xs text-muted-foreground"
+                >
+                  →
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <p className="mx-auto mt-10 max-w-2xl text-balance border-t border-brand/25 pt-8 text-center font-display text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+          {t("agentEngineering.closing")}
+        </p>
+
+        <p className="mt-6 text-center font-mono text-sm text-muted-foreground">
+          {t("agentEngineering.footer")}
+        </p>
+      </Reveal>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { AgentEcosystem } from "@/components/AgentEcosystem";
@@ -108,6 +109,15 @@ const FLAGSHIP_IDS: readonly string[] = [
   "protobridge",
   "guardrailai",
   "devunity",
+];
+
+// The homepage's four. The three agent systems already have case-study cards
+// directly above, so these are the next-strongest, not repeats.
+const HOME_IDS: readonly string[] = [
+  "ai-tradeflow",
+  "finagent-nexus",
+  "agent-rehearsal",
+  "agent-failure-atlas",
 ];
 
 type Tier = "flagship" | "engineering" | "reference";
@@ -1876,7 +1886,7 @@ function ProjectCard({
   );
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({ compact = false }: { compact?: boolean }) {
   const { t, locale } = useLocale();
   const PROJECTS = locale === "ar" ? PROJECTS_AR : PROJECTS_EN;
 
@@ -1891,7 +1901,7 @@ export function ProjectsSection() {
   // whatever order the source array happens to be in. A miss is dropped rather
   // than rendered as a hole: an id renamed in the data should quietly shorten
   // the row, never crash the section or leave a blank card.
-  const flagship = FLAGSHIP_IDS.map((id) =>
+  const flagship = (compact ? HOME_IDS : FLAGSHIP_IDS).map((id) =>
     PROJECTS.find((p) => p.id === id)
   ).filter((p): p is Project => Boolean(p));
 
@@ -1931,6 +1941,34 @@ export function ProjectsSection() {
     Reference: t("projects.statusReference"),
     "Running weekly": t("projects.statusRunningWeekly"),
   };
+
+  if (compact) {
+    return (
+      <section id="projects" className="py-24 bg-background">
+        <div className="container mx-auto px-6">
+          <Reveal className="mb-14 text-center">
+            <h2 className="mb-4 text-4xl font-bold text-foreground lg:text-5xl">
+              {t("projects.title")} <span className="text-brand">{t("projects.titleHighlight")}</span>
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {flagship.map((project) => (
+              <ProjectCard key={project.id} project={project} labels={labels} />
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              href={locale === "ar" ? "/ar/projects" : "/projects"}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-brand/40 px-5 py-2.5 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand/10"
+            >
+              {t("projects.seeAll")}
+              <span className="tabular-nums text-muted-foreground">· {PROJECTS.length}</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="projects" className="py-24 bg-background">
@@ -1980,13 +2018,11 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        {/* Links to the #discord section below rather than duplicating the
-            invite URL — Discord.tsx already owns the full pitch, channel
-            list and CTA button; this is a pointer for a reader who's just
-            seen the flagship systems and wants to go deeper. */}
         <Reveal className="mb-20 text-center">
           <a
-            href="#discord"
+            href="https://discord.gg/JFSrdyXJqz"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-brand"
           >
             {t("projects.discordCta")}
