@@ -6,6 +6,12 @@ export const METHODOLOGY_TITLES = {
   graph: "Graph → OrchestratorX",
 } as const;
 
+const LABELS_AR = {
+  harness: "أدلة الإطار",
+  loop: "أدلة الحلقة",
+  graph: "أدلة المخطط",
+} as const;
+
 type Pillar = keyof typeof METHODOLOGY_TITLES;
 
 const PORTFOLIO = "https://github.com/asadullah48/asadullahshafique_devunity";
@@ -47,16 +53,16 @@ const testSuites = [
   { name: "OrchestratorX", detail: "70 tests · f077fcc", detailAr: "70 اختباراً · f077fcc", href: "https://github.com/asadullah48/orchestratorx/tree/f077fcc/tests" },
   { name: "GuardrailAI", detail: "53 tests · 8112ddd", detailAr: "53 اختباراً · 8112ddd", href: "https://github.com/asadullah48/guardrailai/tree/8112ddd" },
   { name: "ProtoBridge", detail: "75 tests passing (verified 9 Nov 2026, main 9b43a3d)", detailAr: "75 اختباراً ناجحاً (تم التحقق في 9 نوفمبر 2026، main 9b43a3d)", href: "https://github.com/asadullah48/protobridge/blob/9b43a3d/README.md" },
-  { name: "Portfolio backend", detail: "49 tests", detailAr: "49 اختباراً", href: `${PORTFOLIO}/tree/main/backend/tests` },
+  { name: "Portfolio backend", nameAr: "الواجهة الخلفية للمعرض", detail: "49 tests", detailAr: "49 اختباراً", href: `${PORTFOLIO}/tree/main/backend/tests` },
 ];
 
-function Sources({ items, label, ar }: { items: typeof testSuites; label: string; ar: boolean }) {
+function Sources({ items, label, ar }: { items: { name: string; nameAr?: string; detail: string; detailAr: string; href: string }[]; label: string; ar: boolean }) {
   return (
     <ul aria-label={label} className="space-y-1">
-      {items.map(({ name, detail, detailAr, href }) => (
+      {items.map(({ name, nameAr, detail, detailAr, href }) => (
         <li key={name}>
           <a href={href} className="inline-flex items-center gap-1 font-mono text-brand underline-offset-4 hover:underline">
-            {name}
+            {(ar && nameAr) || name}
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
           </a>
           <span className="text-muted-foreground"> · {ar ? detailAr : detail}</span>
@@ -69,7 +75,7 @@ function Sources({ items, label, ar }: { items: typeof testSuites; label: string
 export function AgentMethodologyEvidence({ pillar, ar = false }: { pillar: Pillar; ar?: boolean }) {
   return (
     <div className="mt-4 text-sm">
-      <Sources items={examples[pillar]} label={METHODOLOGY_TITLES[pillar]} ar={ar} />
+      <Sources items={examples[pillar]} label={ar ? LABELS_AR[pillar] : METHODOLOGY_TITLES[pillar]} ar={ar} />
       {pillar === "loop" && (
         <div className="mt-3">
           <p className="mb-1 text-xs font-medium text-muted-foreground">{ar ? "اختبارات كل مستودع · نتائج مُبلَّغ عنها" : "Per-repo test suites · REPORTED runs"}</p>

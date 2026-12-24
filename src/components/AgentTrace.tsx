@@ -44,10 +44,13 @@ import { useLocale } from "@/context/LocaleContext";
 type TraceStep = {
   id: string;
   label: string;
+  labelAr: string;
   state: string;
+  stateAr: string;
   operation: string;
   tool?: string;
   decision?: string;
+  decisionAr?: string;
   outcome: string;
   operationAr?: string;
   outcomeAr: string;
@@ -62,7 +65,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "request",
     label: "REQUEST",
+    labelAr: "الطلب",
     state: "inbound",
+    stateAr: "وارد",
     operation: "POST /api/agent/chat",
     outcome:
       "A typed PortfolioContext is created for this run. It carries dependencies and the audit trail — never anything the model is expected to read.",
@@ -73,7 +78,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "route",
     label: "ROUTE",
+    labelAr: "التوجيه",
     state: "triage",
+    stateAr: "فرز",
     operation: "Orchestrator selects one specialist",
     decision: "route = portfolio",
     outcome:
@@ -86,7 +93,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "plan",
     label: "PLAN",
+    labelAr: "التخطيط",
     state: "specialist",
+    stateAr: "متخصص",
     operation: "Portfolio Specialist selects a knowledge tool",
     outcome:
       "Instructions name each tool's trigger explicitly. Answering from memory is treated as a failure even when the answer would have been right — an unsourced answer cannot be audited.",
@@ -98,7 +107,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "tool",
     label: "TOOL CALL",
+    labelAr: "استدعاء الأداة",
     state: "acting",
+    stateAr: "تنفيذ",
     operation: "Invoke the selected tool",
     tool: "get_projects()",
     outcome:
@@ -111,7 +122,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "observation",
     label: "OBSERVATION",
+    labelAr: "الملاحظة",
     state: "observing",
+    stateAr: "رصد",
     operation: "Tool returns structured facts",
     outcome:
       "Facts come from backend/knowledge/portfolio.json — one source, three renderers. The agent, the MCP server and the frontend all read the same file, so they cannot drift apart.",
@@ -123,7 +136,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "verify",
     label: "VERIFY",
+    labelAr: "التحقق",
     state: "screening",
+    stateAr: "فحص",
     operation: "Constitutional output guardrail",
     outcome:
       "Applied to the Portfolio Specialist specifically — the one agent emitting free prose about a real person, where a fabricated employer or client would do real damage. The other three return structured objects already constrained by their output_type.",
@@ -135,9 +150,12 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "decision",
     label: "DECISION",
+    labelAr: "القرار",
     state: "resolved",
+    stateAr: "محسوم",
     operation: "Emit or refuse",
     decision: "pass -> answer | tripwire -> mode: refused",
+    decisionAr: "عند النجاح: إجابة · عند المخالفة: mode: refused",
     outcome:
       "A tripwire is a RESULT, not an error. It is re-raised rather than swallowed, because collapsing it to None would read as “drop a rung” and answer the refused request through the unguarded fallback path.",
     operationAr: "إصدار الإجابة أو الرفض",
@@ -148,7 +166,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "result",
     label: "RESULT",
+    labelAr: "النتيجة",
     state: "emitting",
+    stateAr: "إرسال",
     operation: "Return answer with provenance",
     outcome:
       "The response carries the route taken and the tools called alongside the prose, so the answer arrives with its own receipt.",
@@ -160,7 +180,9 @@ const STEPS: readonly TraceStep[] = [
   {
     id: "audit",
     label: "AUDIT",
+    labelAr: "التدقيق",
     state: "recorded",
+    stateAr: "مسجَّل",
     operation: "context.trace()",
     outcome:
       "Route and tool calls are replayable after the fact. This is what the deterministic eval layer reads — the layer that earns its keep, because a judge scoring only prose passes a confident, plausible, unsourced answer.",
@@ -236,7 +258,7 @@ export default function AgentTrace() {
                   <span className="tabular-nums opacity-50">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  {step.label}
+                  {ar ? step.labelAr : step.label}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -248,11 +270,11 @@ export default function AgentTrace() {
                 className="mt-0 rounded-panel border border-border bg-surface-1/40 p-6 lg:p-8"
               >
                 <h3 className="font-display text-2xl font-bold text-foreground">
-                  {step.label}
+                  {ar ? step.labelAr : step.label}
                 </h3>
 
                 <dl className="mt-5">
-                  <Field label={t("trace.fieldState")} value={step.state} />
+                  <Field label={t("trace.fieldState")} value={ar ? step.stateAr : step.state} />
                   <Field
                     label={t("trace.fieldOperation")}
                     value={(ar && step.operationAr) || step.operation}
@@ -263,7 +285,7 @@ export default function AgentTrace() {
                   {step.decision && (
                     <Field
                       label={t("trace.fieldDecision")}
-                      value={step.decision}
+                      value={(ar && step.decisionAr) || step.decision}
                     />
                   )}
                 </dl>

@@ -63,7 +63,9 @@ test('Arabic pages translate the toolkit and keep Latin values unmirrored', asyn
   await page.goto('/ar/how-i-build-agents');
   await expect(page.locator('#agent-toolkit h2')).toHaveText('أدواتي لبناء الوكلاء');
   await expect(page.locator('#agent-toolkit')).not.toContainText('source →');
+  await expect(page.locator('#agent-trace [role="tab"]')).toHaveCount(9);
   for (const tab of await page.locator('#agent-trace [role="tab"]').all()) {
+    await expect(tab).toHaveText(/[\u0600-\u06ff]/);
     await tab.click();
     await expect(page.locator('#agent-trace [role="tabpanel"][data-state="active"]')).toHaveCSS('direction', 'rtl');
     await expect(page.locator('#agent-trace [role="tabpanel"][data-state="active"] p').nth(1)).toHaveText(/[\u0600-\u06ff]/);
