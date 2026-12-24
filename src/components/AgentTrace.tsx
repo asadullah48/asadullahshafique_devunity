@@ -219,7 +219,7 @@ export default function AgentTrace() {
         </Reveal>
 
         <Reveal step={2} className="mx-auto max-w-6xl">
-          <Tabs
+          <Tabs dir={ar ? "rtl" : "ltr"}
             defaultValue={STEPS[0].id}
             orientation="vertical"
             className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(200px,240px)_1fr]"

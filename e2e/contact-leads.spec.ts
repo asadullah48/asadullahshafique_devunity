@@ -65,6 +65,7 @@ test('Arabic pages translate the toolkit and keep Latin values unmirrored', asyn
   await expect(page.locator('#agent-toolkit')).not.toContainText('source →');
   for (const tab of await page.locator('#agent-trace [role="tab"]').all()) {
     await tab.click();
+    await expect(page.locator('#agent-trace [role="tabpanel"][data-state="active"]')).toHaveCSS('direction', 'rtl');
     await expect(page.locator('#agent-trace [role="tabpanel"][data-state="active"] p').nth(1)).toHaveText(/[\u0600-\u06ff]/);
   }
   await page.goto('/ar/projects');
