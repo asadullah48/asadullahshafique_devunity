@@ -77,7 +77,7 @@
     "examples": "Or try one of these:",
     "blocked": "Blocked, no AI model needed",
     "passed": "Not caught by this layer",
-    "passedDesc": "This layer is narrow on purpose, so it does not block honest questions. On the backend, a second check by an AI model looks for what these rules miss.",
+    "passedDesc": "This layer is narrow on purpose, so it does not block honest questions. On the backend, when an AI model is available, a second check looks for what these rules miss.",
     "note": "Runs in your browser. Nothing you type is sent or stored.",
     "source": "Read the rules",
     "report": "Found a gap? Tell me"

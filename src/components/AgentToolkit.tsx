@@ -47,9 +47,6 @@ export default function AgentToolkit() {
       <p className="mt-6 max-w-3xl text-sm text-muted-foreground">
         My open-source multi-agent reference projects use synthetic data. They are learning and engineering examples, not evidence of production customers or paid client results.
       </p>
-      <a href="/how-i-build-agents" className="mt-4 inline-block rounded-sm text-sm text-brand underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-        See my approach and project evidence →
-      </a>
     </section>
   );
 }

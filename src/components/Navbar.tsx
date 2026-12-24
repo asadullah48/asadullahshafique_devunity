@@ -54,7 +54,7 @@ const Navbar = () => {
     () => navLinks.filter((l) => !(PRIMARY_KEYS as readonly string[]).includes(l.key)),
     [navLinks]
   );
-  const isActive = (href: string) => href.startsWith("#") ? pathname === homePath && href === `#${activeId}` : pathname === href;
+  const isActive = (href: string) => href.startsWith("#") ? pathname === homePath && href === `#${activeId}` : pathname === href.split("#")[0];
   const isMoreActive = moreLinks.some((l) => isActive(l.href));
 
   useEffect(() => {
