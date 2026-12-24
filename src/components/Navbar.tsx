@@ -189,7 +189,7 @@ const Navbar = () => {
                       right cluster keeps a single primary CTA */}
                   <div className="my-2 border-t border-border" />
                   <Link
-                    href="https://discord.gg/kXfEYVGX"
+                    href="https://discord.gg/JFSrdyXJqz"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsMoreOpen(false)}
@@ -306,7 +306,7 @@ const Navbar = () => {
               </Link>
             ))}
             <Link
-              href="https://discord.gg/kXfEYVGX"
+              href="https://discord.gg/JFSrdyXJqz"
               target="_blank"
               onClick={() => setIsMobileOpen(false)}
               className="block text-muted-foreground hover:text-[#5865F2] py-2 transition-colors"

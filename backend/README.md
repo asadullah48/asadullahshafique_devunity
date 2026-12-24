@@ -58,4 +58,4 @@ uvicorn main:app --reload --port 8000
 
 **Asadullah Shafique** — Agentic AI Developer
 GitHub: [@asadullah48](https://github.com/asadullah48)
-Discord: [Join Server](https://discord.gg/kXfEYVGX)
+Discord: [Join Server](https://discord.gg/JFSrdyXJqz)

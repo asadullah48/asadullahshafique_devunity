@@ -235,7 +235,7 @@ const Contact = () => {
                 <p>
                   Discord:{" "}
                   <a
-                    href="https://discord.gg/kXfEYVGX"
+                    href="https://discord.gg/JFSrdyXJqz"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#5865F2] hover:underline"

@@ -639,7 +639,7 @@ npx next-bundle-analyzer
 ## 9. 📞 Contact for Questions
 
 For questions about these suggestions, reach out:
-- **Discord**: [Join Server](https://discord.gg/kXfEYVGX)
+- **Discord**: [Join Server](https://discord.gg/JFSrdyXJqz)
 - **GitHub**: [Open Issue](https://github.com/asadullah48/asadullahshafique_devunity/issues)
 - **Email**: asadullahshafique@hotmail.com
 

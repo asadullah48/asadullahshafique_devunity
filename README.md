@@ -14,7 +14,7 @@
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-✓-blue?logo=kubernetes)](https://kubernetes.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[Live Site](https://asadullahshafique-devunity.vercel.app) • [API Docs](https://asadullahshafique-devunity.onrender.com/docs) • [Discord Community](https://discord.gg/kXfEYVGX)
+[Live Site](https://asadullahshafique-devunity.vercel.app) • [API Docs](https://asadullahshafique-devunity.onrender.com/docs) • [Discord Community](https://discord.gg/JFSrdyXJqz)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 ## 🌟 Overview
 
-The portfolio and working substrate of **Asadullah Shafique**, Agentic AI Engineer — a Next.js front end over a FastAPI backend that runs a real multi-agent system rather than describing one.
+The portfolio and working substrate of **Asadullah Shafique**, Agentic AI System Engineer — a Next.js front end over a FastAPI backend that runs a real multi-agent system rather than describing one.
 
 The claim this repository exists to survive is *production systems, not prototypes*, so every agentic capability it advertises is reachable in the tree: a triage orchestrator with four specialists on the **OpenAI Agents SDK** ([`backend/orchestration/`](backend/orchestration/)), a real **MCP server** on the official SDK mounted at `/mcp/server`, a written **constitution** enforced as SDK guardrails ([`backend/constitution/`](backend/constitution/)), and an **eval suite** that reads execution traces rather than grading prose ([`evals/`](evals/)).
 
@@ -840,7 +840,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - 📧 Email: asadullahshafique@hotmail.com
 - 💻 GitHub: [@asadullah48](https://github.com/asadullah48)
-- 🎮 Discord: [Join Server](https://discord.gg/kXfEYVGX)
+- 🎮 Discord: [Join Server](https://discord.gg/JFSrdyXJqz)
 - 🌐 Portfolio: [asadullah.dev](https://asadullah.dev)
 
 ---

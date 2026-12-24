@@ -582,7 +582,7 @@ async with httpx.AsyncClient() as client:
 For API support or questions:
 - **Email:** asadullahshafique@hotmail.com
 - **GitHub:** [Create an issue](https://github.com/asadullah48/asadullahshafique_devunity/issues)
-- **Discord:** [Join the community](https://discord.gg/kXfEYVGX)
+- **Discord:** [Join the community](https://discord.gg/JFSrdyXJqz)
 
 ---
 
