@@ -10,10 +10,10 @@ export const metadata = bilingualMetadata("en", "/how-i-build-agents", TITLE, DE
 export default function HowIBuildAgentsPage() {
   return (
     <>
-    <div className="mx-auto max-w-4xl px-4 pb-20 pt-32 sm:px-6">
-      <header className="mb-12">
+    <div className="container mx-auto px-6 pb-12 pt-32">
+      <header className="mb-10 max-w-3xl">
         <p className="font-mono text-sm text-brand">Harness → Loop → Graph</p>
-        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">How I build agents</h1>
+        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight">How I build agents</h1>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
           I start with the controls around an agent, check its behaviour, then make routing explicit.
           These open-source reference projects use synthetic data to demonstrate each part of the build.
@@ -22,7 +22,7 @@ export default function HowIBuildAgentsPage() {
           The counts below are reported test runs from the linked repositories and portfolio evidence.
         </p>
       </header>
-      <div className="space-y-8">
+      <div className="grid gap-6 lg:grid-cols-3">
         <section aria-labelledby="harness" className="rounded-panel border border-border bg-surface-1 p-6 sm:p-8">
           <h2 id="harness" className="font-display text-2xl font-semibold">{METHODOLOGY_TITLES.harness}</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">

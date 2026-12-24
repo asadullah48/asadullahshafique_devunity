@@ -186,21 +186,20 @@ const Hackathons = ({ results }: { results: HackathonResult[] }) => {
   };
 
   return (
-    <section id="hackathons" className="py-24 relative">
-      <div className="container mx-auto px-4">
+    <section id="hackathons" className="py-16 lg:py-20 relative">
+      <div className="container mx-auto px-6">
         <Reveal
-          className="text-center mb-16"
+          className="mb-10"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            {t("hackathons.title")} <span className="text-brand">{t("hackathons.titleHighlight")}</span>
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+            {t("hackathons.title")} {t("hackathons.titleHighlight")}
           </h2>
-          <div className="w-20 h-1 bg-brand mx-auto rounded-full mb-6" />
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl">
             {t("hackathons.subtitle")}
           </p>
         </Reveal>
 
-        <div className="max-w-3xl mx-auto relative">
+        <div className="max-w-3xl relative">
           <div className="absolute left-8 top-0 bottom-0 w-px bg-surface-2 hidden md:block" />
           <div className="space-y-8">
             {hackathons.map((hackathon, index) => (

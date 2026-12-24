@@ -119,24 +119,24 @@ export default function ConnectMcp() {
   const { t } = useLocale();
 
   return (
-    <section id="connect-mcp" className="py-24">
+    <section id="connect-mcp" className="py-16 lg:py-20">
       <div className="container mx-auto px-6">
-        <Reveal className="mb-10 text-center">
+        <Reveal className="mb-10">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/80">
             {t("connectMcp.eyebrow")}
           </div>
-          <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
             {t("connectMcp.title")}{" "}
-            <span className="text-brand">{t("connectMcp.titleHighlight")}</span>
+            {t("connectMcp.titleHighlight")}
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-muted-foreground">
             {t("connectMcp.subtitle")}
           </p>
         </Reveal>
 
         <Reveal
           step={1}
-          className="mx-auto max-w-3xl rounded-panel border border-border bg-surface-1/40 p-6"
+          className="max-w-3xl rounded-panel border border-border bg-surface-1/40 p-6"
         >
           <div className="space-y-5">
             <CopyRow label={t("connectMcp.claudeCode")} value={CLAUDE_CODE_CMD} />

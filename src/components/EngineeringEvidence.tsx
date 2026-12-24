@@ -28,22 +28,22 @@ export default function EngineeringEvidence() {
   const isArabic = locale === "ar";
 
   return (
-    <section id="evidence" className="py-24">
+    <section id="evidence" className="py-16 lg:py-20">
       <div className="container mx-auto px-6">
-        <Reveal className="mb-14 text-center">
+        <Reveal className="mb-10">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/80">
             <bdi>{t("evidence.eyebrow")}</bdi>
           </div>
-          <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
             {t("evidence.title")}{" "}
-            <span className="text-brand">{t("evidence.titleHighlight")}</span>
+            {t("evidence.titleHighlight")}
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-muted-foreground">
             {t("evidence.subtitle")}
           </p>
         </Reveal>
 
-        <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-px bg-border/50 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-px bg-border/50 md:grid-cols-2">
           {ENGINEERING_EVIDENCE.map((item, i) => {
             // Fall back to the English record when a translation is absent,
             // rather than rendering an empty cell. `ar` is optional on the

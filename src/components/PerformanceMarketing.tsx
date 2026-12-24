@@ -105,25 +105,24 @@ export default function PerformanceMarketing() {
   const { t, locale } = useLocale();
   const copy = COPY[locale];
   return (
-    <section id="marketing" className="py-24 relative">
+    <section id="marketing" className="py-16 lg:py-20 relative">
       <div className="container mx-auto px-6">
-        <Reveal className="text-center mb-14">
-          {/* dir="ltr" keeps the leading "//" on the left in Arabic. Cyan, not
+        <Reveal className="mb-10">
+          {/* <bdi> keeps the leading "//" on the left in Arabic. Cyan, not
               gold: the competency cards cite no file path. See file header. */}
-          <div dir="ltr" className="text-eyebrow font-mono text-brand/70 uppercase mb-3">
-            {"// performance marketing"}
+          <div className="text-eyebrow font-mono text-brand/70 uppercase mb-3">
+            <bdi>{"// performance marketing"}</bdi>
           </div>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
             {t("marketing.title")}{" "}
-            <span className="text-brand">{t("marketing.titleHighlight")}</span>
+            {t("marketing.titleHighlight")}
           </h2>
-          <div className="w-20 h-1 bg-brand mx-auto rounded-full mb-6" />
-          <p className="text-muted-foreground max-w-2xl mx-auto">{t("marketing.subtitle")}</p>
+          <p className="text-muted-foreground max-w-2xl">{t("marketing.subtitle")}</p>
         </Reveal>
 
         {/* Four funnel stages, twelve competencies. The order is the funnel's
             order, so the numbering-free left-to-right read is the argument. */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {STAGES.map((stage, si) => {
             const s = copy.stages[stage.id];
             return (
@@ -157,7 +156,7 @@ export default function PerformanceMarketing() {
           })}
         </div>
 
-        <Reveal className="max-w-6xl mx-auto mt-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+        <Reveal className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">{t("marketing.proofLead")}</p>
           <div className="flex flex-wrap gap-4">
             <Link href={locale === "ar" ? "/ar#contact" : "/#contact"} className="text-brand text-sm font-medium hover:underline">

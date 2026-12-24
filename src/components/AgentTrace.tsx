@@ -209,17 +209,17 @@ export default function AgentTrace() {
   const ar = locale === "ar";
 
   return (
-    <section id="agent-trace" className="py-24">
+    <section id="agent-trace" className="py-16 lg:py-20">
       <div className="container mx-auto px-6">
-        <Reveal className="mb-10 text-center">
+        <Reveal className="mb-10">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/60">
             <bdi>{t("trace.eyebrow")}</bdi>
           </div>
-          <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
             {t("trace.title")}{" "}
-            <span className="text-brand">{t("trace.titleHighlight")}</span>
+            {t("trace.titleHighlight")}
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-muted-foreground">
             {t("trace.subtitle")}
           </p>
         </Reveal>
@@ -229,18 +229,18 @@ export default function AgentTrace() {
             skims the diagram and leaves. */}
         <Reveal
           step={1}
-          className="mx-auto mb-10 max-w-3xl rounded-panel border border-brand/25 bg-surface-1/50 p-4"
+          className="mb-10 max-w-3xl rounded-panel border border-brand/25 bg-surface-1/50 p-4"
         >
-          <p className="flex items-center justify-center gap-2 text-center font-mono text-xs uppercase tracking-widest text-brand-soft">
+          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand-soft">
             <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {t("trace.illustrative")}
           </p>
-          <p className="mt-2 text-pretty text-center text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-pretty text-xs leading-relaxed text-muted-foreground">
             {t("trace.illustrativeDetail")}
           </p>
         </Reveal>
 
-        <Reveal step={2} className="mx-auto max-w-6xl">
+        <Reveal step={2}>
           <Tabs dir={ar ? "rtl" : "ltr"}
             defaultValue={STEPS[0].id}
             orientation="vertical"
