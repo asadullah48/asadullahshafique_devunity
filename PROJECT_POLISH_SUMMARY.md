@@ -304,7 +304,7 @@ cp backend/.env.example backend/.env
 
 For questions or issues:
 - **GitHub Issues**: https://github.com/asadullah48/asadullahshafique_devunity/issues
-- **Discord**: https://discord.gg/kXfEYVGX
+- **Discord**: https://discord.gg/JFSrdyXJqz
 - **Email**: asadullahshafique@hotmail.com
 
 ---

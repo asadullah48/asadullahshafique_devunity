@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
 
-const DISCORD_INVITE = "https://discord.gg/kXfEYVGX";
+const DISCORD_INVITE = "https://discord.gg/JFSrdyXJqz";
 const FEATURE_ICONS = [Users, Zap, Globe];
 const FEATURE_KEYS = ["f1", "f2", "f3"] as const;
 

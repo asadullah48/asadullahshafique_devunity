@@ -162,7 +162,7 @@ export function BlogSection({ posts }: { posts: { en: PostSummary[]; ar: PostSum
             {t("blog.discordNote")}
           </p>
           <a
-            href="https://discord.gg/kXfEYVGX"
+            href="https://discord.gg/JFSrdyXJqz"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#5865F2] hover:bg-[#4752C4] text-foreground font-semibold px-6 py-3 rounded-lg transition-all duration-200 hover:scale-105"

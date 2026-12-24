@@ -154,7 +154,7 @@ export function OpenSourceSection() {
             <Github className="w-4 h-4" /> {t("opensrc.contributeGithub")}
           </a>
           <a
-            href="https://discord.gg/kXfEYVGX"
+            href="https://discord.gg/JFSrdyXJqz"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 bg-[#5865F2]/15 hover:bg-[#5865F2]/25 border border-[#5865F2]/40 text-[#7289da] font-medium px-6 py-3 rounded-lg transition-all duration-200"
