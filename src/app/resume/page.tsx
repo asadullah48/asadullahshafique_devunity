@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ClaudeCredential } from "@/components/ClaudeCredential";
+import { CREDENTIALS } from "@/lib/credentials";
 import { Reveal } from "@/components/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ import {
   GraduationCap,
   Code2,
   ArrowLeft,
-  TrendingUp,
+  Award,
   ExternalLink,
 } from "lucide-react";
 
@@ -85,68 +85,80 @@ const mastery = [
  */
 const flagship = [
   {
-    name: "The Autonomous Agent Ecosystem",
-    tagline: "Open-source platforms, one per problem domain",
+    name: "FinAgent-Nexus",
+    tagline: "Multi-agent financial compliance",
     impact:
-      "Multi-agent platforms, each with its own FastAPI gateway, Helm chart, test suite and public repository — reference implementations running on synthetic domain data. All open source.",
-    href: "https://github.com/asadullah48?tab=repositories",
-    stack: ["FastAPI", "Pytest", "Helm"],
-    shipped: true,
+      "Three specialists on a fixed Plan-Act-Verify state machine; no graph edge lets a draft approve itself. Settles 8 of 14 compliance principles by arithmetic, in under 2 ms with zero model calls. 94 tests pass with no API key and no network.",
+    href: "https://github.com/asadullah48/finagent-nexus",
+    demo: "https://finagent-nexus.vercel.app",
+    stack: ["LangGraph", "Constitutional AI", "Python"],
+    badge: "Live demo",
   },
   {
-    name: "FinAgent-Nexus",
-    tagline: "Multi-Agent Financial Intelligence",
+    name: "Agent governance trio",
+    tagline: "OrchestratorX · ProtoBridge · GuardrailAI",
     impact:
-      "Settles 8 of 14 compliance principles by arithmetic — a full screen in under 2ms with zero model calls, and 94 tests that pass with no API key and no network.",
-    href: "https://github.com/asadullah48/finagent-nexus",
-    stack: ["LangGraph", "Constitutional AI", "Python 3.12"],
-    shipped: true,
+      "Typed supervisor routing (70 tests), an MCP × A2A interoperability layer (75 tests), and a deterministic compliance layer with a hash-chained audit ledger (53 tests). Reference implementations on synthetic data.",
+    href: "https://asadullahshafique-devunity.vercel.app/systems/orchestratorx",
+    stack: ["MCP", "A2A", "FastAPI"],
+    badge: "Open source",
   },
   {
     name: "AI TradeFlow",
-    tagline: "Inventory & Accounting for Wholesalers",
+    tagline: "Inventory and accounting for wholesalers",
     impact:
-      "Business-isolated books with a row-locked, idempotent posting path. 142 tests, including two-business leak tests and PostgreSQL oversell races. Credit-limit guard, void-by-reversal, WhatsApp collections desk, and Munshi AI with 5 read-only tools behind a deterministic constitution. Live no-signup demo; no production customer yet.",
+      "Business-isolated books with a row-locked, idempotent posting path. 142 tests, including two-business leak tests and PostgreSQL oversell races. The Munshi assistant has 5 read-only tools behind a deterministic constitution. No production customer yet.",
     href: "https://github.com/asadullah48/ai-tradeflow",
+    demo: "https://ai-tradeflow-demo.vercel.app",
     stack: ["OpenAI Agents SDK", "FastAPI", "PostgreSQL"],
-    shipped: true,
+    badge: "Live demo",
   },
   {
-    name: "DevUnity Platform",
-    tagline: "This portfolio — and its own proof",
+    name: "Portfolio platform",
+    tagline: "This site, as its own proof",
     impact:
-      "A triage orchestrator over four specialists, a real MCP server on the official SDK, and a written constitution verified blocking 4 of 4 violations with no model reachable.",
+      "A triage orchestrator over four specialist agents, a real MCP server with six read-only tools, and a written constitution verified blocking 4 of 4 violations with no model reachable.",
     href: "https://github.com/asadullah48/asadullahshafique_devunity",
-    stack: ["Agents SDK", "FastMCP", "Next.js 15"],
-    shipped: true,
+    demo: "https://asadullahshafique-devunity.vercel.app",
+    stack: ["OpenAI Agents SDK", "FastMCP", "Next.js 15"],
+    badge: "Live",
+  },
+  {
+    name: "CMT Stitching & Packing System",
+    tagline: "Production and billing for my own stitching unit",
+    impact:
+      "Order lifecycle to dispatch, QC sessions, four bill series and party ledgers. In daily use at the unit.",
+    href: "https://github.com/asadullah48/cmt-stitching-system",
+    stack: ["FastAPI", "PostgreSQL", "Next.js"],
+    badge: "In daily use",
+  },
+  {
+    name: "Textile ERP Platform",
+    tagline: "Multi-tenant fabric mill ERP, Module 1 of 7",
+    impact:
+      "Roll register, yarn stock ledger, weaving and knitting, LC landed cost and roll traceability, isolated by PostgreSQL row-level security. 42 tests against real PostgreSQL. Later modules are specified, not built.",
+    href: "https://github.com/asadullah48/textile-erp-platform",
+    demo: "https://textile-erp-platform.vercel.app",
+    stack: ["FastAPI", "PostgreSQL RLS", "Next.js 15"],
+    badge: "Module 1 live",
   },
   {
     name: "Bazaar",
-    tagline: "Unified B2B + B2C Marketplace",
+    tagline: "Unified B2B + B2C marketplace",
     impact:
       "One codebase serving both retail checkout and a wholesale RFQ engine, with JazzCash, Easypaisa and card payments. PKR-native, three languages.",
     href: "https://github.com/asadullah48/bazaar",
     stack: ["Next.js 15", "FastAPI", "Supabase"],
-    shipped: true,
+    badge: "Shipped",
   },
   {
-    name: "Textile ERP Platform",
-    tagline: "Multi-tenant fabric mill ERP, Module 1 of 7 live",
+    name: "Open-source reference implementations",
+    tagline: "One multi-agent platform per problem domain",
     impact:
-      "Roll register, yarn stock ledger, weaving/knitting, LC landed cost and roll traceability, isolated by PostgreSQL row-level security. 42 tests against real Postgres; live no-signup demo. CMT billing, ledgers and financials are specced, not built.",
-    href: "https://github.com/asadullah48/textile-erp-platform",
-    stack: ["FastAPI", "PostgreSQL RLS", "Next.js 15"],
-    shipped: false,
-    badge: "Module 1 live",
-  },
-  {
-    name: "Agent Factory (H5)",
-    tagline: "A General Agent that manufactures Custom Agents",
-    impact:
-      "Two-tier architecture where Claude Code manufactures OpenAI Agents SDK agents; SKILL.md as portable intelligence units. Completed; deployed on Kubernetes + Dapr.",
-    href: "https://github.com/asadullah48",
-    stack: ["Claude Code", "SKILL.md", "Dapr"],
-    shipped: true,
+      "Each has its own FastAPI gateway, Helm chart, test suite and public repository. They run on synthetic data and demonstrate architecture, not production traffic.",
+    href: "https://github.com/asadullah48?tab=repositories",
+    stack: ["FastAPI", "Pytest", "Helm"],
+    badge: "Open source",
   },
 ];
 
@@ -157,104 +169,38 @@ const skills = {
   "AI & Agents": ["OpenAI Agents SDK", "MCP Servers", "LangGraph (LangChain ecosystem)", "Constitutional AI", "RAG", "Qdrant", "OpenAI API"],
   "Cloud & DevOps": ["Kubernetes", "Docker", "Dapr", "Kafka", "Helm", "GitHub Actions", "Vercel", "Koyeb", "Minikube", "Oracle Cloud (OCI)"],
   Observability: ["Prometheus", "Grafana", "Jaeger", "Loki"],
-  "Platforms & Tools": ["Git", "Windows 11", "WSL2"],
 };
 
 const hackathons = [
-  {
-    emoji: "🏭",
-    name: "Agent Factory (H5)",
-    year: "2025",
-    tier: "Completed",
-    description: "General Agent (Claude Code) manufactures Custom Agents (OpenAI Agents SDK). SKILL.md monetization. Digital FTE deployed on Kubernetes + Dapr.",
-    stack: ["Claude Code", "OpenAI SDK", "MCP", "SKILL.md", "Dapr", "K8s"],
-  },
-  {
-    emoji: "🏆",
-    name: "Cloud-Native Deployment (H4)",
-    year: "2025",
-    tier: "Platinum",
-    description: "Full K8s stack: Kubernetes + Docker + Dapr + Kafka + Prometheus/Grafana/Jaeger + Helm + GitHub Actions CI/CD.",
-    stack: ["K8s", "Docker", "Dapr", "Kafka", "Helm", "Prometheus"],
-  },
-  {
-    emoji: "🥇",
-    name: "Advanced Todo (H3)",
-    year: "2025",
-    tier: "Gold",
-    description: "149 tests passing. Recurring todos, team collaboration, AI suggestions, triple-layer Constitutional AI (7 BLOCK + 5 FLAG patterns).",
-    stack: ["Next.js", "FastAPI", "PostgreSQL"],
-  },
-  {
-    emoji: "🥈",
-    name: "AI-Powered Todo (H2)",
-    year: "2025",
-    tier: "Silver",
-    description: "89 tests passing. Full-stack Constitutional AI todo. 70% code reuse from H1.",
-    stack: ["Next.js", "TypeScript", "FastAPI"],
-  },
-  {
-    emoji: "🥈",
-    name: "Course Companion FTE (H1)",
-    year: "2024",
-    tier: "Silver",
-    description: "Zero-Backend-LLM architecture. Digital FTE model. 70% code reuse from H0.",
-    stack: ["Next.js", "TypeScript", "OpenAI"],
-  },
-  {
-    emoji: "🥉",
-    name: "Personal AI CTO (H0)",
-    year: "2024",
-    tier: "Bronze",
-    description: "Constitutional AI foundation. Established spec-first, four-session methodology.",
-    stack: ["TypeScript", "Constitutional AI"],
-  },
-];
-
-const projects = [
-  {
-    name: "Textile ERP Platform (Pakistan)",
-    status: "In Development",
-    role: "Founder",
-    period: "2024 – Present",
-    description:
-      "Full-scale ERP targeting Pakistan's textile and garment industry, from Fabric Mills to CMT units to garment exporters.",
-    bullets: [
-      "Fabric Mill Module (complete, live demo): roll/lot register with partial issuance, append-only yarn stock ledger, weaving & knitting sessions, LC imports with landed cost, roll traceability, 7 deterministic Mill Pulse alerts; tenant isolation via PostgreSQL row-level security, 42 tests",
-      "CMT Core (specced, next): order lifecycle, auto-billing (4 bill types), BOM inventory, production sessions, dispatch",
-      "Financial (specced): party ledgers, aging, P&L and cash flow for multi-city hubs (Faisalabad, Sialkot, Gujranwala, Karachi, Lahore)",
-    ],
-    demo: "https://textile-erp-platform.vercel.app",
-    stack: ["Next.js 15", "FastAPI", "PostgreSQL RLS", "SQLAlchemy 2", "Vercel"],
-  },
-  {
-    name: "Agent Factory (H5)",
-    status: "Panaversity Hackathon 2025",
-    role: "Lead Developer",
-    period: "2025",
-    description: "Two-tier agentic architecture: General Agent manufactures Custom Agents at scale.",
-    bullets: [
-      "General Agent (Claude Code) manufactures Custom Agent (OpenAI Agents SDK)",
-      "SKILL.md files as portable, reusable, monetizable intelligence units",
-      "Deployed on Kubernetes + Dapr",
-    ],
-    demo: null,
-    stack: ["Claude Code", "OpenAI SDK", "MCP", "SKILL.md", "Dapr", "Kubernetes"],
-  },
+  { name: "Agent Factory (H5)", tier: "Completed", year: "2025", description: "A general agent (Claude Code) that builds custom agents; SKILL.md files as portable units. Kubernetes + Dapr." },
+  { name: "Cloud-Native Deployment (H4)", tier: "Platinum", year: "2025", description: "Kubernetes, Dapr, Kafka, Helm, Prometheus/Grafana/Jaeger, GitHub Actions CI/CD." },
+  { name: "Advanced Todo (H3)", tier: "Gold", year: "2025", description: "149 tests. Team collaboration and triple-layer Constitutional AI." },
+  { name: "AI-Powered Todo (H2)", tier: "Silver", year: "2025", description: "89 tests. Full-stack Constitutional AI todo." },
+  { name: "Course Companion FTE (H1)", tier: "Silver", year: "2024", description: "Zero-Backend-LLM architecture." },
+  { name: "Personal AI CTO (H0)", tier: "Bronze", year: "2024", description: "Constitutional AI foundation; established the spec-first, four-session method." },
 ];
 
 const experience = [
   {
-    role: "Founder & CEO, CMT Stitching Operations",
-    company: "Texcot Embroidery Sourcing House",
+    role: "Agentic AI Engineer",
+    company: "Independent, open source",
+    period: "2024 – Present",
+    location: "Karachi, Pakistan",
+    bullets: [
+      "Designed and shipped the systems above end to end: specification, agents, APIs, databases, frontends, tests, CI and deployment",
+      "Built a multi-agent layer for financial research and Shari'ah screening where separation of powers is structural: no agent holds two of market data, weighting and verdict",
+      "Exposed agent capability as read-only tools on an MCP server, verified against a live client",
+      "Built deterministic guardrails from a written constitution; the pattern layer needs no model, so it keeps working through a provider outage",
+    ],
+  },
+  {
+    role: "Founder & CEO",
+    company: "Texcot Embroidery Sourcing House (CMT stitching unit)",
     period: "2020 – Present",
     location: "Karachi, Pakistan",
     bullets: [
-      "Engineered a multi-agent orchestration layer for financial-services research and Shari'ah screening, with separation of powers enforced structurally — no agent holds two of market data, weighting and verdict — rather than by prompt",
-      "Implemented MCP interoperability so agent capability is exposed as read-only tools on a protocol server, verified against a live client, instead of as bespoke HTTP endpoints",
-      "Architected deterministic guardrails from a written constitution, with a pattern layer that needs no model — verified blocking 4 of 4 violations with no model reachable, so enforcement survives a provider outage",
-      "Architected the Textile ERP Platform — order lifecycle, four auto-billing types, party ledgers and BOM inventory — to digitize Pakistan's textile value chain",
-      "Founded and operate a small CMT stitching unit, running the full manufacturing lifecycle from sample fabric and design analysis through machine allocation, bulk production and inspection",
+      "Founded and run a small CMT stitching unit, from sample and design analysis through machine allocation, bulk production and inspection",
+      "Built and run the unit's own production and billing software",
       "Lead the business's digital marketing across social channels and lead-generation funnels",
     ],
   },
@@ -344,27 +290,20 @@ const education: Education[] = [
       },
     ],
   },
-  { degree: "Panaversity Certified Associate: Foundations (PCAO-F)", institution: "Panaversity", period: "Passed 25 Oct 2026" },
   { degree: "Alim (5-Year Islamic Studies Course)", institution: "Burooj Institute, Karachi", period: "" },
   { degree: "Associate Degree in Textile Technology", institution: "Textile Institute of Pakistan (APTMA)", period: "1997" },
   { degree: "H.S.C Pre-Engineering", institution: "Pakistan Shipowner's Government College, Karachi", period: "1994" },
   { degree: "S.S.C Science", institution: "Ladybird Grammar School, Karachi", period: "1992" },
 ];
 
-const tierColor: Record<string, string> = {
-  Completed: "bg-brand/10 text-brand border-brand/40",
-  Platinum: "bg-zinc-300/10 text-foreground border-zinc-300/40",
-  Gold: "bg-yellow-400/10 text-yellow-400 border-yellow-400/40",
-  Silver: "bg-muted/10 text-muted-foreground border-border/40",
-  Bronze: "bg-amber-700/10 text-amber-500 border-amber-500/40",
-};
+const MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 
 export default function ResumePage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <div className="bg-gradient-to-br from-background via-surface-1 to-background border-b border-border">
-        <div className="container mx-auto px-4 py-12 max-w-5xl">
+        <div className="container mx-auto px-4 pb-10 pt-24 print:py-4 max-w-5xl">
           <div>
             {/* data-print="hide": public/resume.pdf is printed from this very
                 page, so anything that only does something when clicked would
@@ -383,7 +322,7 @@ export default function ResumePage() {
               <Reveal >
                 <div className="flex items-center gap-3 mb-1">
                   <Code2 className="w-8 h-8 text-brand" />
-                  <h1 className="text-4xl font-bold text-foreground">Asadullah Shafique</h1>
+                  <h1 className="text-3xl sm:text-4xl font-bold text-foreground">Asadullah Shafique</h1>
                 </div>
                 <p className="text-brand font-medium text-lg mb-1 ml-11">
                   Agentic AI System Engineer
@@ -396,8 +335,8 @@ export default function ResumePage() {
                   <span className="flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-brand" /> Karachi, Pakistan
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-brand" /> +92-321-3771445
+                  <span className="flex items-center gap-1.5 whitespace-nowrap">
+                    <Phone className="w-3.5 h-3.5 text-brand" /> +92 321 3771445
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Mail className="w-3.5 h-3.5 text-brand" /> asadullahshafique@hotmail.com
@@ -428,7 +367,7 @@ export default function ResumePage() {
                 <a href="/resume.pdf" download="Asadullah_Shafique_Resume_2026.pdf">
                   <Button className="w-full bg-brand text-primary-foreground font-semibold hover:bg-brand/90 h-11 px-6">
                     <FileDown className="w-4 h-4 mr-2" />
-                    Download 2-page PDF
+                    Download résumé (2 pages)
                   </Button>
                 </a>
                 <a href="/resume-full.pdf" download="Asadullah_Shafique_Full_Profile_2026.pdf">
@@ -453,46 +392,115 @@ export default function ResumePage() {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-12 max-w-5xl space-y-12">
+      <div className="container mx-auto px-4 py-12 print:py-6 max-w-5xl space-y-12 print:space-y-7">
 
         {/* Summary */}
         <Section title="Professional Summary" icon={<Briefcase className="w-5 h-5" />}>
           <p className="text-foreground/80 leading-relaxed">
-            Agentic AI System Engineer building multi-agent systems with orchestration, guardrails and tests, backed by{" "}
-            <span className="text-foreground font-medium">25+ years</span> of operating a manufacturing business.
-            Agentic pilots in financial services can stall at the compliance review — not because the models are
-            weak, but because a system that cannot show <em>why</em> it reached a conclusion cannot be signed off
-            by a second line of defence. My work makes that reviewable: typed orchestration with an auditable
-            route, a written constitution with a deterministic layer that needs no model, and evaluation that
-            reads the execution trace rather than trusting the prose.
+            I build multi-agent systems that can be audited: typed orchestration with a recorded route, a
+            written constitution whose first layer needs no model, and evaluations that read the execution
+            trace instead of trusting the prose. AI pilots in regulated work can stall at compliance review
+            because the system cannot show <em>why</em> it reached a conclusion. My work makes that reviewable.
           </p>
           <p className="text-foreground/80 leading-relaxed mt-3">
-            Founder of Texcot Embroidery Sourcing House and creator of the{" "}
-            <span className="text-brand font-medium">Textile ERP Platform</span>, targeting fabric mills, CMT
-            units and garment exporters across Faisalabad, Sialkot, Gujranwala, Karachi and Lahore — so the
-            domain intelligence is built from inside an industry rather than modelled from outside one.
-            Completed <span className="text-foreground font-medium">6 consecutive Panaversity Hackathons</span>{" "}
-            (Bronze → Silver → Silver → Gold → Platinum, then Agent Factory), each build{" "}
-            <span className="text-brand font-medium">carrying the last one forward</span>.
+            Before and alongside software, I have spent{" "}
+            <span className="text-foreground font-medium">25+ years in textile manufacturing and sourcing</span>,
+            and I founded and run a small stitching unit in Karachi that uses the production system I built for
+            it. I design for real operating constraints because I work inside them.
           </p>
         </Section>
 
-        {/* Two-column body. Left rail is what he KNOWS (competencies, stack,
-            credentials); right rail is what he BUILT and where. On lg the
-            5-column split gives the left rail 2 and the evidence 3, because a
-            reviewer skims capability and then reads proof — not the reverse.
-            Below lg it stacks in source order, which is already that order. */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-8">
-          <div className="lg:col-span-2 space-y-12">
+        {/* Proof comes first in source order, so phones and the PDF lead with
+            projects and experience; on lg the capability rail moves to the left. */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8 print:gap-7">
+          <div className="lg:col-span-3 lg:order-2 space-y-12 print:space-y-7">
+
+        {/* Flagship Projects — the evidence column's opening argument. */}
+        <Section title="Flagship Projects" icon={<Trophy className="w-5 h-5" />}>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {flagship.map((p) => (
+              <Card key={p.name} data-print="keep" className="bg-surface-1/60 border-border hover:border-brand/30 transition-colors">
+                <CardContent className="p-4 flex flex-col h-full">
+                  <div className="flex items-start justify-between gap-2 mb-1">
+                    <Link
+                      href={p.href}
+                      target="_blank"
+                      className="font-semibold text-foreground text-sm hover:text-brand transition-colors flex items-center gap-1"
+                    >
+                      {p.name}
+                      <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                    </Link>
+                    {/* A status is a claim about the world: say exactly what is live. */}
+                    <Badge variant="outline" className="text-[10px] flex-shrink-0 border-brand/40 text-brand">
+                      {p.badge}
+                    </Badge>
+                  </div>
+                  <p className="text-brand/80 text-xs mb-2">{p.tagline}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed flex-grow">{p.impact}</p>
+                  <div className="flex flex-wrap items-center gap-1 mt-3">
+                    {p.stack.map((s) => (
+                      <Badge key={s} variant="outline" className="border-border text-muted-foreground text-[10px]">
+                        {s}
+                      </Badge>
+                    ))}
+                    {p.demo && (
+                      <Link href={p.demo} target="_blank" className="ml-auto text-xs text-brand underline underline-offset-4">
+                        Open demo
+                      </Link>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </Section>
+
+        {/* Experience */}
+        <Section title="Professional Experience" icon={<Briefcase className="w-5 h-5" />}>
+          <div className="space-y-4">
+            {experience.map((job) => (
+              <Reveal
+                key={job.role}
+                data-print="keep"
+              >
+                <Card className="bg-surface-1/60 border-border hover:border-border transition-colors">
+                  <CardContent className="p-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                      <div>
+                        <h3 className="font-semibold text-foreground">{job.role}</h3>
+                        <p className="text-brand text-sm">{job.company}</p>
+                      </div>
+                      <div className="text-sm text-muted-foreground flex-shrink-0 sm:text-right">
+                        <p>{job.period}</p>
+                        <p>{job.location}</p>
+                      </div>
+                    </div>
+                    <ul className="space-y-1.5">
+                      {job.bullets.map((b) => (
+                        <li key={b} className="text-sm text-muted-foreground flex gap-2">
+                          <span className="text-brand mt-0.5 flex-shrink-0">›</span>
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+          </div>
+          <div className="lg:col-span-2 lg:order-1 space-y-12 print:space-y-7">
 
         {/* Core Competencies — the Agentic AI Mastery Matrix */}
         <Section title="Agentic AI Mastery" icon={<Code2 className="w-5 h-5" />}>
           <p className="text-xs text-muted-foreground mb-5 leading-relaxed">
             Twelve competencies, four categories. Each cites the path that demonstrates it.
           </p>
-          <div className="space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
             {mastery.map((cat) => (
-              <div key={cat.category}>
+              <div key={cat.category} data-print="keep">
                 <div className="flex items-baseline justify-between gap-3 mb-2">
                   <p className="text-brand text-xs font-semibold uppercase tracking-wider">
                     {cat.category}
@@ -530,7 +538,7 @@ export default function ResumePage() {
         <Section title="Technical Skills" icon={<Code2 className="w-5 h-5" />}>
           <div className="grid gap-4 sm:grid-cols-2">
             {Object.entries(skills).map(([category, items]) => (
-              <div key={category}>
+              <div key={category} data-print="keep">
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">{category}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {items.map((skill) => (
@@ -548,229 +556,62 @@ export default function ResumePage() {
           </div>
         </Section>
 
-        {/* Hackathons */}
-        <Section title="Hackathon Achievements" icon={<Trophy className="w-5 h-5" />}>
-          <p className="text-sm text-muted-foreground mb-5">
-            {/* Was "6 Consecutive Wins · 85% Code Reuse · Zero Failed Attempts".
-                The results read Bronze, Silver, Silver, Gold, Platinum, then
-                Agent Factory (completed, no tier) — a ladder, not six competitive wins. The
-                ladder is the stronger claim anyway: it shows compounding
-                (89 tests -> 149), which "won" does not. */}
-            Panaversity Hackathon Series: <span className="text-foreground/80">6 consecutive builds</span> · Bronze → Platinum, then Agent Factory
-          </p>
-          <div className="space-y-3">
-            {hackathons.map((h) => (
-              <Reveal
-                key={h.name}
-              >
-                <Card className="bg-surface-1/60 border-border hover:border-border transition-colors">
-                  <CardContent className="p-4">
-                    {/* Always stacked, never a side rail. This card used
-                        `sm:flex-row` with a fixed `sm:w-56` badge column, and
-                        that broke the moment the résumé became two-column:
-                        `sm:` is a VIEWPORT query, not a container query, so on
-                        a wide screen it still applied inside a 2/5-width
-                        column — a 224px rail against a ~360px container left
-                        ~140px for the body, and the longest stack line spilled
-                        past the card edge. Container width is what matters
-                        here, so the rail is gone rather than re-tuned. */}
-                    <div className="flex flex-col gap-2">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xl">{h.emoji}</span>
-                        <Badge variant="outline" className={`text-xs ${tierColor[h.tier]}`}>
-                          {h.tier}
-                        </Badge>
-                        <span className="text-muted-foreground text-xs">{h.year}</span>
-                      </div>
-                      <div>
-                        <p className="text-foreground font-medium text-sm mb-1">{h.name}</p>
-                        <p className="text-sm text-muted-foreground mb-2 leading-relaxed">{h.description}</p>
-                        <div className="flex flex-wrap gap-1">
-                          {h.stack.map((t) => (
-                            <Badge key={t} variant="outline" className="border-brand/25 text-brand/80 text-xs">
-                              {t}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-          </div>
-          <div className="lg:col-span-3 space-y-12">
-
-        {/* Flagship Projects — the evidence column's opening argument. */}
-        <Section title="Flagship Projects" icon={<Trophy className="w-5 h-5" />}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {flagship.map((p) => (
-              <Card key={p.name} className="bg-surface-1/60 border-border hover:border-brand/30 transition-colors">
-                <CardContent className="p-4 flex flex-col h-full">
-                  <div className="flex items-start justify-between gap-2 mb-1">
-                    <Link
-                      href={p.href}
-                      target="_blank"
-                      className="font-semibold text-foreground text-sm hover:text-brand transition-colors flex items-center gap-1"
-                    >
-                      {p.name}
-                      <ExternalLink className="w-3 h-3 flex-shrink-0" />
-                    </Link>
-                    {/* "Shipped" is a claim about the world, so it only goes
-                        on a project whose code or deployment answers for it.
-                        Textile ERP is not "Shipped": Module 1 is complete with a
-                        live demo, but the platform (7 modules) is not, and it has
-                        no production customer. Its badge says exactly that. */}
-                    <Badge
-                      variant="outline"
-                      className={`text-[10px] flex-shrink-0 ${
-                        p.shipped
-                          ? "border-brand/40 text-brand"
-                          : "border-border text-muted-foreground"
-                      }`}
-                    >
-                      {p.shipped ? "Shipped ✅" : ("badge" in p && p.badge) || "In build"}
-                    </Badge>
-                  </div>
-                  <p className="text-brand/80 text-xs mb-2">{p.tagline}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed flex-grow">{p.impact}</p>
-                  <div className="flex flex-wrap gap-1 mt-3">
-                    {p.stack.map((s) => (
-                      <Badge key={s} variant="outline" className="border-border text-muted-foreground text-[10px]">
-                        {s}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </Section>
-
-        {/* Projects */}
-        <Section title="Key Projects" icon={<Code2 className="w-5 h-5" />}>
-          <div className="space-y-4">
-            {projects.map((p) => (
-              <Reveal
-                key={p.name}
-              >
-                <Card className="bg-surface-1/60 border-border hover:border-border transition-colors">
-                  <CardContent className="p-5">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-semibold text-foreground">{p.name}</h3>
-                          <Badge variant="outline" className="text-xs border-border text-muted-foreground">{p.status}</Badge>
-                        </div>
-                        <p className="text-brand text-sm">{p.role}</p>
-                      </div>
-                      <span className="text-sm text-muted-foreground flex-shrink-0">{p.period}</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-3 leading-relaxed">{p.description}</p>
-                    <ul className="space-y-1.5 mb-3">
-                      {p.bullets.map((b) => (
-                        <li key={b} className="text-sm text-muted-foreground flex gap-2">
-                          <span className="text-brand mt-0.5 flex-shrink-0">›</span>
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {p.stack.map((t) => (
-                        <Badge key={t} variant="outline" className="border-brand/30 text-brand text-xs">
-                          {t}
-                        </Badge>
-                      ))}
-                      {p.demo && (
-                        <Link
-                          href={p.demo}
-                          target="_blank"
-                          className="ml-auto flex items-center gap-1 text-xs text-muted-foreground hover:text-brand transition-colors"
-                        >
-                          <ExternalLink className="w-3 h-3" /> Live Demo
-                        </Link>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* Experience */}
-        <Section title="Professional Experience" icon={<Briefcase className="w-5 h-5" />}>
-          <div className="space-y-4">
-            {experience.map((job) => (
-              <Reveal
-                key={job.role}
-              >
-                <Card className="bg-surface-1/60 border-border hover:border-border transition-colors">
-                  <CardContent className="p-5">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
-                      <div>
-                        <h3 className="font-semibold text-foreground">{job.role}</h3>
-                        <p className="text-brand text-sm">{job.company}</p>
-                      </div>
-                      <div className="text-sm text-muted-foreground flex-shrink-0 sm:text-right">
-                        <p>{job.period}</p>
-                        <p>{job.location}</p>
-                      </div>
-                    </div>
-                    <ul className="space-y-1.5">
-                      {job.bullets.map((b) => (
-                        <li key={b} className="text-sm text-muted-foreground flex gap-2">
-                          <span className="text-brand mt-0.5 flex-shrink-0">›</span>
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
+        <Section title="Certifications" icon={<Award className="w-5 h-5" />}>
+          <ul className="space-y-3">
+            {CREDENTIALS.map((c) => {
+              const href = c.verifyUrl ?? c.certificateUrl;
+              return (
+                <li key={c.title} data-print="keep" className="text-sm leading-snug">
+                  <span className="font-medium text-foreground">{c.title}</span>
+                  <span className="block text-xs text-muted-foreground mt-0.5">
+                    {c.issuer}
+                    {c.date && ` · ${MONTH.format(new Date(c.date))}`}
+                    {c.proofPending && " · passed, official proof link pending"}
+                    {href && (
+                      <>
+                        {" · "}
+                        <a href={href} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-4">
+                          {c.verifyUrl ? "Verify" : "View"}
+                          <span className="sr-only"> {c.title}</span>
+                        </a>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </Section>
 
           </div>
         </div>
 
-        {/* Digital Marketing */}
-        <Section title="Digital Marketing Services" icon={<TrendingUp className="w-5 h-5" />}>
-          <Card className="bg-surface-1/60 border-border">
-            <CardContent className="p-5">
-              <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-                Digital marketing strategy for Pakistani SMEs, and on offer to real estate and construction teams in the UAE:
-              </p>
-              <ul className="space-y-1.5">
-                {[
-                  "Social media management (Facebook, Instagram, X/Twitter, LinkedIn) + paid advertising campaigns",
-                  "Property portal listings, lead generation funnels, and monthly performance reporting",
-                  "Tailored strategies for GCC/expat/Pakistani diaspora investors; AED-priced service packages",
-                ].map((b) => (
-                  <li key={b} className="text-sm text-muted-foreground flex gap-2">
-                    <span className="text-brand mt-0.5 flex-shrink-0">›</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+        <Section title="Hackathons" icon={<Trophy className="w-5 h-5" />}>
+          {/* A ladder, not six competitive wins: say builds, never wins. */}
+          <p className="text-sm text-muted-foreground mb-3">
+            Panaversity series: six consecutive builds, 2024–2025.
+          </p>
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {hackathons.map((h) => (
+              <li key={h.name} data-print="keep" className="border-t border-border/60 py-3">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-sm font-medium text-foreground">{h.name}</span>
+                  <span className="text-xs text-muted-foreground flex-shrink-0">
+                    <span className="font-semibold text-brand">{h.tier}</span> · {h.year}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-sm text-muted-foreground leading-relaxed">{h.description}</p>
+              </li>
+            ))}
+          </ul>
         </Section>
 
-        {/* Education */}
-        <Section title="Completed Courses" icon={<GraduationCap className="w-5 h-5" />}>
-          <ClaudeCredential />
-        </Section>
-
-        <Section title="Education & Certifications" icon={<GraduationCap className="w-5 h-5" />}>
+        <Section title="Education" icon={<GraduationCap className="w-5 h-5" />}>
           <div className="space-y-0">
             {education.map((e) => (
               <div
                 key={e.degree}
+                data-print="keep"
                 /* items-start, not items-center: the in-progress entry is
                    several lines tall, and centring pushed its period out of
                    line with the degree it belongs to. */

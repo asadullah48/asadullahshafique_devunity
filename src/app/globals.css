@@ -903,10 +903,8 @@
    silently when framer-motion's `whileInView` was replaced by `.reveal`;
    the previously committed resume.pdf predates that migration.
 
-   Backgrounds are deliberately NOT stripped to white. The dark "Midnight
-   Carbon" palette is the brand, the résumé PDF is a portfolio artefact rather
-   than an office document, and it is read on screen far more often than it is
-   put on paper. Printing it needs `printBackground: true` to match.
+   Colours follow the active theme. The committed PDF is generated in the
+   light theme (see scripts/generate-resume-pdf.mjs) so it can be printed.
    --------------------------------------------------------------------------- */
 @media print {
     .reveal,
@@ -956,10 +954,25 @@
     }
 
     /* Keep a heading with the block it introduces, and stop a card splitting
-       across a page break mid-sentence. */
-    section,
-    article {
+       across a page break mid-sentence. Never a whole <section>: that pushed
+       every long one to a new page and left the PDF half empty. */
+    article,
+    [data-print="keep"] {
         break-inside: avoid;
+    }
+
+    /* The resume PDF prints at scale 0.7, so 10-12px text would land at 5-6pt.
+       13.5px is about 7pt on paper. */
+    .text-xs,
+    [class*="text-[10px]"],
+    [class*="text-[11px]"] {
+        font-size: 13.5px !important;
+    }
+
+    /* Elevation shadows rasterise into heavy grey bands on paper. */
+    [data-print="keep"],
+    [data-print="keep"] * {
+        box-shadow: none !important;
     }
 
     h1, h2, h3 {
