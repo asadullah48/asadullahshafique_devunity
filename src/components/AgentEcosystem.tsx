@@ -107,8 +107,8 @@ export function AgentEcosystem({ referenceCount }: { referenceCount: number }) {
   const specialty = locale === "ar" ? SPECIALTY_AR : SPECIALTY_EN;
 
   return (
-    /* mb-14 is deliberately larger than the section header's mb-10, so the gap below this
-       panel equals the gap above it. */
+    /* mb-14: a larger gap than the section header's mb-10, to set this index
+       panel apart from the project tiers below it. */
     <div className="mb-14">
       {/* Deliberately NO header block of its own. This renders inside
           <section id="projects">, directly beneath that section's
