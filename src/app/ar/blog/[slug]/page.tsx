@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
+import { Noto_Naskh_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import ArticleView from "@/components/ArticleView";
 import { getAdjacent, getArticle, getRelated, listArticleMeta, listSlugs } from "@/lib/content";
 import { buildArticleJsonLd, buildArticleMetadata } from "@/lib/article-seo";
+
+// Long-form Arabic body text only (.article-prose:lang(ar) in globals.css);
+// headings and UI stay in Cairo. Declared here so no other page ships it.
+const naskh = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-naskh",
+  display: "swap",
+});
 
 // Only slugs that actually exist in content/ar are prerendered. An English
 // article with no Arabic translation yields no /ar/blog route at all, which is
@@ -44,12 +53,14 @@ export default async function ArabicBlogArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: buildArticleJsonLd(article) }}
       />
-      <ArticleView
-        article={article}
-        related={getRelated(article, all)}
-        newer={newer}
-        older={older}
-      />
+      <div className={naskh.variable}>
+        <ArticleView
+          article={article}
+          related={getRelated(article, all)}
+          newer={newer}
+          older={older}
+        />
+      </div>
     </>
   );
 }
