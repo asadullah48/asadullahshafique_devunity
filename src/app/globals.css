@@ -644,6 +644,11 @@
     html { scroll-behavior: auto; }
 }
 
+/* Arabic slice first: see the Cairo note in layout.tsx. */
+body {
+  --font-arabic: var(--font-cairo-arabic), var(--font-cairo-latin);
+}
+
 @layer utilities {
   /* Arabic typography keys off the COMPUTED LANGUAGE rather than a wrapper
      class. `font-arabic` on the /ar wrapper could only reach <main>, leaving
