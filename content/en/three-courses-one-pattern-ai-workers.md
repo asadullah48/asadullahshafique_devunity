@@ -92,7 +92,7 @@ I see it as a good sign that the courses say these things openly.
 ## Where should you start?
 
 - **You want to build a business:** start with the Founders Academy.
-- **You want to work with devices or factories:** Physical AI is Part IV of the Academy and is written for graduates of Part III, so plan for the earlier parts first.
+- **You want to work with devices or factories:** Physical AI is Part IV of the Academy, so most people should plan for the earlier parts first. If you are already a robotics, embedded or factory engineer, you can enter directly through Step 00b.
 - **You want a security career:** AI vs. AI stands alone and teaches networking from zero.
 
 My choice is the Founders Academy first, one step at a time.
