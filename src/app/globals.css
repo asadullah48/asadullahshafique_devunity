@@ -692,6 +692,17 @@
     color: hsl(var(--foreground));
   }
 
+  /* Naskh reads better at length but draws smaller than Cairo, hence the size.
+     Descendants are listed because :lang(ar) sets Cairo on every element.
+     Inter leads by name, not var(--font-inter): it has no Arabic glyphs, so it
+     takes only Latin words, while the variable adds an Arial fallback that
+     would take the Arabic too. */
+  .article-prose:lang(ar) :is(p, li, blockquote, td),
+  .article-prose:lang(ar) :is(p, li, blockquote, td) :is(strong, em, a) {
+    font-family: Inter, var(--font-naskh), var(--font-arabic), serif;
+  }
+  .article-prose:lang(ar) { font-size: 1.1875rem; line-height: 2; }
+
   .article-prose p { color: hsl(var(--foreground) / 0.88); }
 
   .article-prose strong { color: hsl(var(--foreground)); font-weight: 650; }
