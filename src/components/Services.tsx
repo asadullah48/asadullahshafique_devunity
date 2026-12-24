@@ -72,19 +72,18 @@ const Services = () => {
   }));
 
   return (
-    <section id="services" className="py-24 relative">
-      <div className="container mx-auto px-4">
-        <Reveal className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            {t("services.title")} <span className="text-brand">{t("services.titleHighlight")}</span>
+    <section id="services" className="py-16 lg:py-20 relative">
+      <div className="container mx-auto px-6">
+        <Reveal className="mb-10">
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+            {t("services.title")} {t("services.titleHighlight")}
           </h2>
-          <div className="w-20 h-1 bg-brand mx-auto rounded-full mb-6" />
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl">
             {t("services.subtitle")}
           </p>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+        <div className="grid gap-6 md:grid-cols-3">
           {services.map((service, index) => (
             <Reveal
               key={service.title}

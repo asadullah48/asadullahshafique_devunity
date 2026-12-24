@@ -95,19 +95,17 @@ export default function AgentEngineering() {
   const { t, locale } = useLocale();
 
   return (
-    <section id="agent-engineering" className="py-24">
+    <section id="agent-engineering" className="py-16 lg:py-20">
       <div className="container mx-auto px-6">
-        <Reveal className="mb-14 text-center">
+        <Reveal className="mb-10">
           <div className="mb-3 font-mono text-eyebrow uppercase tracking-widest text-brand/80">
             <bdi>{"// agent_engineering"}</bdi>
           </div>
-          <h2 className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
             {t("agentEngineering.title")}{" "}
-            <span className="text-brand">
-              {t("agentEngineering.titleHighlight")}
-            </span>
+            {t("agentEngineering.titleHighlight")}
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-muted-foreground">
             {t("agentEngineering.subtitle")}
           </p>
           <p className="mt-3 text-sm text-muted-foreground">{t("agentEngineering.synthetic")}</p>
@@ -127,8 +125,8 @@ export default function AgentEngineering() {
             the document outline honest: promoting it to a heading would put a
             full sentence into the page's heading tree for no navigational gain.
             ------------------------------------------------------------------ */}
-        <Reveal step={1} className="mx-auto mb-16 max-w-4xl">
-          <blockquote className="border-y border-brand/25 px-4 py-10 text-center sm:px-10">
+        <Reveal step={1} className="mb-12">
+          <blockquote className="border-y border-brand/25 py-10">
             <p className="text-balance font-display text-2xl font-semibold leading-snug text-foreground sm:text-3xl lg:text-4xl">
               {t("agentEngineering.thesis")}
             </p>

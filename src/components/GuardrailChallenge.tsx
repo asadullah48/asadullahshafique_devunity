@@ -34,11 +34,11 @@ export default function GuardrailChallenge() {
   };
 
   return (
-    <section id="guardrail-challenge" aria-labelledby="challenge-heading" className="py-24">
+    <section id="guardrail-challenge" aria-labelledby="challenge-heading" className="py-16 lg:py-20">
       <div className="container mx-auto max-w-3xl px-6">
-        <Reveal className="mb-8 text-center">
-          <h2 id="challenge-heading" className="mb-4 font-display text-4xl font-bold text-foreground lg:text-5xl">
-            {t("challenge.title")} <span className="text-brand">{t("challenge.titleHighlight")}</span>
+        <Reveal className="mb-8">
+          <h2 id="challenge-heading" className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+            {t("challenge.title")} {t("challenge.titleHighlight")}
           </h2>
           <p className="text-pretty text-muted-foreground">{t("challenge.subtitle")}</p>
         </Reveal>
@@ -101,7 +101,7 @@ export default function GuardrailChallenge() {
           </div>
         </div>
 
-        <p className="mt-5 text-center text-sm text-muted-foreground">
+        <p className="mt-5 text-sm text-muted-foreground">
           {t("challenge.note")}{" "}
           <a href={SOURCE} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-4">
             {t("challenge.source")}

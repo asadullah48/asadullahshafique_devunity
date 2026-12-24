@@ -107,17 +107,16 @@ export function BlogSection({ posts }: { posts: { en: PostSummary[]; ar: PostSum
   const shown = all.slice(0, HOMEPAGE_LIMIT);
 
   return (
-    <section id="blog" className="py-24 bg-surface-1">
+    <section id="blog" className="py-16 lg:py-20 bg-surface-1">
       <div className="container mx-auto px-6">
 
         <Reveal
-          className="text-center mb-14"
+          className="mb-10"
         >
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            {t("blog.title")} <span className="text-brand">{t("blog.titleHighlight")}</span>
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+            {t("blog.title")} {t("blog.titleHighlight")}
           </h2>
-          <div className="w-16 h-0.5 bg-brand mx-auto mb-5" />
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl">
             {t("blog.subtitle")}
           </p>
           {/* Several excerpts carry figures from the article as published
@@ -125,7 +124,7 @@ export function BlogSection({ posts }: { posts: { en: PostSummary[]; ar: PostSum
               states as its own. They are not rewritten — that would falsify
               the historical record — but they are framed as the article's
               claims, not as metrics this site verifies. */}
-          <p className="mx-auto mt-3 max-w-xl text-pretty text-xs text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-pretty text-xs text-muted-foreground">
             {t("blog.historicalNote")}
           </p>
         </Reveal>

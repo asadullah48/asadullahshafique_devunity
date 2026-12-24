@@ -40,12 +40,9 @@ import { useLocale } from "@/context/LocaleContext";
  *
  * MOTION
  * ------
- * The only animation is `animate-data-flow`, an existing primitive
- * (globals.css) that marches a stroke-dash along each edge. It is listed in the
- * authoritative prefers-reduced-motion block, so it disables itself with no
- * extra work here — and because the edges are painted solid underneath, the
- * diagram is fully legible with motion off. Nothing is conveyed by movement
- * alone.
+ * The only animation is `.route-signal` (globals.css): one dot at a time follows
+ * one specialist's route. It is off under prefers-reduced-motion, and nothing is
+ * conveyed by movement alone.
  */
 
 /** A node in the pipeline. `w` is width in viewBox units; `y` is the top edge. */
@@ -129,13 +126,30 @@ const EDGES: readonly string[] = [
   branchEdge("typed", "result"),
 ];
 
+/**
+ * One path per specialist, end to end. The signals take turns because a run
+ * reaches exactly one specialist. Joining edges with L crosses the node boxes.
+ */
+const ROUTES: readonly string[] = ["portfolio", "errors", "learning", "teaching"].map((s) =>
+  [
+    spineEdge("request", "orchestrator"),
+    branchEdge("orchestrator", s),
+    ...(s === "portfolio"
+      ? [spineEdge("portfolio", "tools"), spineEdge("tools", "outguard"), branchEdge("outguard", "result")]
+      : [branchEdge(s, "typed"), branchEdge("typed", "result")]),
+  ]
+    .map((d, i) => (i ? d.replace("M", "L") : d))
+    .join(" ")
+);
+
 export default function HeroSystemDiagram() {
   const ar = useLocale().locale === "ar";
   return (
-    <figure className="w-full max-w-[340px]">
+    <figure className="w-full max-w-[420px]">
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         role="img"
+        direction="ltr"
         aria-labelledby="sysdiag-title sysdiag-desc"
         className="h-auto w-full"
       >
@@ -154,26 +168,21 @@ export default function HeroSystemDiagram() {
           route taken and the tools called.
         </desc>
 
-        {/* Edges first, so nodes paint over their endpoints. Two passes: a
-            solid low-opacity path that is always visible, and a dashed animated
-            path on top that reads as signal propagation. Splitting them is what
-            makes reduced-motion safe — cancelling the animation leaves the
-            solid path intact rather than a gapped, half-drawn diagram. */}
-        <g fill="none" strokeLinecap="round">
-          {EDGES.map((d, i) => (
-            <g key={d}>
-              <path d={d} className="stroke-border" strokeWidth={1} />
-              <path
-                d={d}
-                className="animate-data-flow stroke-brand/70"
-                strokeWidth={1.25}
-                // Staggered so the pulse reads as travelling down the pipeline
-                // rather than every edge blinking in unison.
-                style={{ animationDelay: `${i * 140}ms` }}
-              />
-            </g>
+        {/* Edges, then signals, then nodes: a signal passes behind each box.
+            The edges are solid, so the drawing is complete with motion off. */}
+        <g fill="none" strokeLinecap="round" className="stroke-brand/30" strokeWidth={1.25}>
+          {EDGES.map((d) => (
+            <path key={d} d={d} />
           ))}
         </g>
+        {ROUTES.map((d, i) => (
+          <circle
+            key={d}
+            r={3.5}
+            className="route-signal fill-brand"
+            style={{ offsetPath: `path("${d}")`, animationDelay: `${i * 4}s` }}
+          />
+        ))}
 
         <g>
           {NODES.map((n) => {
@@ -216,7 +225,7 @@ export default function HeroSystemDiagram() {
         </g>
       </svg>
 
-      <figcaption className="mt-4 text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
+      <figcaption className="mt-4 text-balance text-center font-mono text-[11px] leading-relaxed text-muted-foreground">
         {ar ? "بنية نجمية: المنسّق وحده يوجّه الطلبات." : "Star topology — only the orchestrator routes."}
         <br />
         {ar

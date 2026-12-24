@@ -37,7 +37,7 @@ export default function DeliveryEvidence() {
       <div className="container mx-auto px-6">
         <Reveal className="mb-8 max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-widest text-brand">{t("delivery.eyebrow")}</p>
-          <h2 id="delivery-heading" className="mt-3 font-display text-3xl font-bold text-foreground">{t("delivery.title")}</h2>
+          <h2 id="delivery-heading" className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">{t("delivery.title")}</h2>
           <p className="mt-4 text-muted-foreground">{t("delivery.intro")}</p>
         </Reveal>
         <div className="divide-y divide-border">

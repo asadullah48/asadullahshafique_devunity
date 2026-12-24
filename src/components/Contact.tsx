@@ -89,19 +89,18 @@ const Contact = () => {
     "w-full px-4 py-3 bg-surface-1/50 border border-border rounded-lg text-foreground text-sm placeholder:text-muted-foreground/70 focus:outline-none focus:border-brand/50 transition-colors";
 
   return (
-    <section id="contact" className="py-24 relative">
-      <div className="container mx-auto px-4">
+    <section id="contact" className="py-16 lg:py-20 relative">
+      <div className="container mx-auto px-6">
         <Reveal
-          className="text-center mb-16"
+          className="mb-10"
         >
-          <div dir="ltr" className="text-xs font-mono text-brand/80 uppercase tracking-widest mb-3">
-            {"// contact"}
+          <div className="text-xs font-mono text-brand/80 uppercase tracking-widest mb-3">
+            <bdi>{"// contact"}</bdi>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-            {t("contact.title")} <span className="text-brand">{t("contact.titleHighlight")}</span>
+          <h2 className="mb-4 font-display text-3xl font-bold text-foreground lg:text-4xl">
+            {t("contact.title")} {t("contact.titleHighlight")}
           </h2>
-          <div className="w-20 h-1 bg-brand mx-auto rounded-full mb-6" />
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl">
             {t("contact.subheadline")}
           </p>
         </Reveal>
@@ -109,16 +108,16 @@ const Contact = () => {
         {/* Engagement types. The proof line is gold for the same reason it is
             gold in ExpertiseGrid: across this site gold means "here is what backs
             this". A service offer without a path behind it is just a brochure. */}
-        <Reveal className="text-center mb-10">
+        <Reveal className="mb-8">
           <h3 className="font-display text-2xl lg:text-3xl font-semibold text-foreground mb-3">
             {t("contact.engageTitle")}
           </h3>
-          <p className="text-muted-foreground/80 text-sm max-w-2xl mx-auto">
+          <p className="text-muted-foreground/80 text-sm max-w-2xl">
             {t("contact.engageSubtitle")}
           </p>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto mb-12">
+        <div className="grid gap-6 md:grid-cols-3 mb-12">
           {ENGAGEMENTS.map((e, index) => (
             <Reveal
               key={e.id}
